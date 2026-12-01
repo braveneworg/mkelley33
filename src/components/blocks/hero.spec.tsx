@@ -85,4 +85,14 @@ describe('Hero', () => {
 
     expect(screen.getByRole('link', { name: 'Work with me' })).toBeInTheDocument();
   });
+
+  /**
+   * Half the room the Hero first had above and below its words (5rem, and
+   * 7rem from `sm` up), so what follows it starts higher on the screen.
+   */
+  it('leaves 2.5rem above and below its words, 3.5rem on a wider screen', async () => {
+    const { container } = render(await Hero({ block: block(), isPageHeading: true }));
+
+    expect(container.querySelector('section > div')).toHaveClass('py-10', 'sm:py-14');
+  });
 });

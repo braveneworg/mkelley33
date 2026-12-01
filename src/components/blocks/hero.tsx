@@ -32,7 +32,7 @@ export const Hero = async ({
   const Heading = isPageHeading ? 'h1' : 'h2';
   return (
     <section className="scanlines bg-blueprint">
-      <div className="mx-auto w-full max-w-5xl px-5 py-20 sm:py-28">
+      <div className="mx-auto w-full max-w-5xl px-5 py-10 sm:py-14">
         {command ? (
           <p aria-hidden="true" className="typewriter text-phosphor font-mono text-sm">
             $ {command}
