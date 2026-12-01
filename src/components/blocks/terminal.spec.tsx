@@ -58,6 +58,36 @@ describe('Terminal', () => {
     expect(screen.getByRole('img')).not.toHaveClass('rounded-full');
   });
 
+  /**
+   * jsdom lays nothing out, so these two say only that the round portrait
+   * is taken out of the row and given a circle for the text to follow. How
+   * that looks is checked in a browser.
+   */
+  it('floats a round portrait so the text runs beside and under it', () => {
+    render(<Terminal block={block({ picture: headshot, pictureStyle: 'roundPortrait' })} />);
+
+    expect(screen.getByRole('img')).toHaveClass('float-left');
+  });
+
+  it('gives the text a circle to curve around a round portrait', () => {
+    render(<Terminal block={block({ picture: headshot, pictureStyle: 'roundPortrait' })} />);
+
+    expect(screen.getByRole('img')).toHaveClass('[shape-outside:circle(50%)_border-box]');
+  });
+
+  /** Beside a 120 pixel portrait a phone's lines are too short to read well. */
+  it('shows a round portrait smaller on a phone than on a wider screen', () => {
+    render(<Terminal block={block({ picture: headshot, pictureStyle: 'roundPortrait' })} />);
+
+    expect(screen.getByRole('img')).toHaveClass('size-24', 'sm:size-30');
+  });
+
+  it('keeps a picture as uploaded beside the text, not inside it', () => {
+    render(<Terminal block={block({ picture: headshot })} />);
+
+    expect(screen.getByRole('img')).not.toHaveClass('float-left');
+  });
+
   /** A deleted upload leaves only its id on the Block. */
   it('shows no picture when the upload could not be resolved', () => {
     render(<Terminal block={block({ picture: 'media-that-is-gone' })} />);
