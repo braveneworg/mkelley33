@@ -13,48 +13,74 @@ const PORTRAIT_SIZE = 120;
 const FALLBACK_WIDTH = 640;
 const FALLBACK_HEIGHT = 480;
 
+/**
+ * A round portrait sits inside the text, not beside it: it floats at the
+ * top left and hands the text a circle to follow, so the lines shorten
+ * beside it and lengthen again as they pass under it.
+ *
+ * The circle is the picture's own edge (`border-box`), pushed out by
+ * `shape-margin` for air. A shape is cut off at the float's margin box, so
+ * each margin has to be at least as wide as the shape's — a narrower one
+ * flattens the curve on that side.
+ */
+const WRAPPED_PORTRAIT =
+  'float-left mr-5 mb-5 [shape-margin:1.25rem] [shape-outside:circle(50%)_border-box]';
+
 const Picture = ({
   media: { alt, height, url, width },
   round,
 }: {
   media: Media;
   round: boolean;
-}) =>
-  url ? (
+}) => {
+  if (!url) {
+    return null;
+  }
+  return round ? (
+    <Image
+      alt={alt}
+      className={`border-edge size-30 rounded-full border object-cover ${WRAPPED_PORTRAIT}`}
+      height={PORTRAIT_SIZE}
+      src={url}
+      width={PORTRAIT_SIZE}
+    />
+  ) : (
     <div className="shrink-0">
-      {round ? (
-        <Image
-          alt={alt}
-          className="border-edge size-30 rounded-full border object-cover"
-          height={PORTRAIT_SIZE}
-          src={url}
-          width={PORTRAIT_SIZE}
-        />
-      ) : (
-        <Image
-          alt={alt}
-          className="border-edge h-auto max-w-xs rounded border"
-          height={height ?? FALLBACK_HEIGHT}
-          src={url}
-          width={width ?? FALLBACK_WIDTH}
-        />
-      )}
+      <Image
+        alt={alt}
+        className="border-edge h-auto max-w-xs rounded border"
+        height={height ?? FALLBACK_HEIGHT}
+        src={url}
+        width={width ?? FALLBACK_WIDTH}
+      />
     </div>
-  ) : null;
+  );
+};
 
-/** Free text the owner writes, with an optional picture beside it. */
+/** A picture as uploaded keeps a column of its own: above the text on a phone, beside it from `sm`. */
+const BESIDE = 'flex flex-col gap-8 sm:flex-row sm:items-start';
+/** A round portrait floats in the text; `flow-root` keeps a short text from letting it hang out below. */
+const WRAPPED = 'flow-root';
+
+/**
+ * Free text the owner writes, with an optional picture: a round portrait
+ * the text curves around, or a picture as uploaded beside it.
+ */
 export const Terminal = ({
   block: { body, command, picture, pictureStyle },
 }: {
   block: TerminalBlock;
-}) => (
-  <BlockSection command={command}>
-    <div className="flex flex-col gap-8 sm:flex-row sm:items-start">
-      {/* An id rather than a document means the upload could not be resolved. */}
-      {typeof picture === 'object' && picture !== null ? (
-        <Picture media={picture} round={pictureStyle === 'roundPortrait'} />
-      ) : null}
-      <BlockText data={body} />
-    </div>
-  </BlockSection>
-);
+}) => {
+  const round = pictureStyle === 'roundPortrait';
+  return (
+    <BlockSection command={command}>
+      <div className={round ? WRAPPED : BESIDE}>
+        {/* An id rather than a document means the upload could not be resolved. */}
+        {typeof picture === 'object' && picture !== null ? (
+          <Picture media={picture} round={round} />
+        ) : null}
+        <BlockText data={body} />
+      </div>
+    </BlockSection>
+  );
+};
