@@ -75,6 +75,13 @@ describe('Terminal', () => {
     expect(screen.getByRole('img')).toHaveClass('[shape-outside:circle(50%)_border-box]');
   });
 
+  /** Beside a 120 pixel portrait a phone's lines are too short to read well. */
+  it('shows a round portrait smaller on a phone than on a wider screen', () => {
+    render(<Terminal block={block({ picture: headshot, pictureStyle: 'roundPortrait' })} />);
+
+    expect(screen.getByRole('img')).toHaveClass('size-24', 'sm:size-30');
+  });
+
   it('keeps a picture as uploaded beside the text, not inside it', () => {
     render(<Terminal block={block({ picture: headshot })} />);
 

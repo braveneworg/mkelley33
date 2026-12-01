@@ -8,7 +8,13 @@ import { BlockSection } from '@/components/blocks/block-section';
 import { BlockText } from '@/components/blocks/block-text';
 import type { Media, TerminalBlock } from '@/payload-types';
 
+/** The round portrait at its largest, which is the size its file is asked for. */
 const PORTRAIT_SIZE = 120;
+/**
+ * A phone shows it at 96 pixels. The text beside it has little room on a
+ * screen that narrow, and the smaller picture hands it 24 pixels more.
+ */
+const PORTRAIT_SIZES = 'size-24 sm:size-30';
 /** What an upload without recorded dimensions is laid out as. */
 const FALLBACK_WIDTH = 640;
 const FALLBACK_HEIGHT = 480;
@@ -39,7 +45,7 @@ const Picture = ({
   return round ? (
     <Image
       alt={alt}
-      className={`border-edge size-30 rounded-full border object-cover ${WRAPPED_PORTRAIT}`}
+      className={`border-edge rounded-full border object-cover ${PORTRAIT_SIZES} ${WRAPPED_PORTRAIT}`}
       height={PORTRAIT_SIZE}
       src={url}
       width={PORTRAIT_SIZE}
