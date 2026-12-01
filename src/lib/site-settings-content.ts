@@ -27,9 +27,15 @@ export interface SiteSettingsContent {
   name: string;
   repoUrl: null | string;
   /**
-   * Where storage serves the current Resume upload, or `null` when the slot
-   * is empty. Visitors are never sent here: `/michaux-kelley-resume.pdf`
-   * serves whatever this points at.
+   * Where storage serves the current upload of the Resume's Word file, or
+   * `null` when that slot is empty. Visitors are never sent here:
+   * `/michaux-kelley-resume.docx` serves whatever this points at.
+   */
+  resumeDocxUrl: null | string;
+  /**
+   * Where storage serves the current upload of the Resume's PDF, or `null`
+   * when that slot is empty. Visitors are never sent here:
+   * `/michaux-kelley-resume.pdf` serves whatever this points at.
    */
   resumeUrl: null | string;
   socials: {

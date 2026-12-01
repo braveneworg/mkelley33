@@ -293,8 +293,13 @@ seed check — nothing was written
   would keep: [site settings, service ai-enablement, …]
   site settings: published
   resume: attached
+  resume (docx): none
   resume uploads nothing points at: 0
 ```
+
+`resume` is the Resume's PDF and `resume (docx)` its Word file. A fill
+uploads either only when it creates the Site settings: on a database that
+has them, a Word file is added in the admin, under Site settings.
 
 A line reading `the menus would wait: …` means a fill would skip the menus,
 for the reason it gives.
@@ -333,7 +338,8 @@ It takes what visitors are served and nothing else:
 
 - the Pages the menus and the sitemap list — published ones, and an
   unpublished Fixed Page as it was last published;
-- the published Site settings, with their menus and the Resume;
+- the published Site settings, with their menus and the Resume in each
+  format they hold;
 - the services, in the order the site shows them;
 - published posts;
 - the pictures those show.

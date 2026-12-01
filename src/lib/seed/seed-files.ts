@@ -53,25 +53,31 @@ export type ServiceSeed = z.infer<typeof serviceSeedSchema>;
 const FILE_NAME = /^[\w.-]+$/;
 
 /**
- * A PDF directly inside the Seed's `files` directory. The Seed uploads the
- * file this names, so it must not be able to name one anywhere else.
+ * A file of one kind directly inside the Seed's `files` directory. The Seed
+ * uploads the file this names, so it must not be able to name one anywhere
+ * else.
  */
-const isSeedPdf = (value: string): boolean => {
-  if (!value.startsWith(SEED_FILES) || !value.endsWith('.pdf')) {
+const isSeedFile = (value: string, extension: string): boolean => {
+  if (!value.startsWith(SEED_FILES) || !value.endsWith(extension)) {
     return false;
   }
   const name = value.slice(SEED_FILES.length);
   return FILE_NAME.test(name) && !name.includes('..');
 };
 
-const seedPdf = z
-  .string()
-  .refine(isSeedPdf, { message: 'not a PDF inside the Seed files directory' });
+const seedPdf = z.string().refine((value) => isSeedFile(value, '.pdf'), {
+  message: 'not a PDF inside the Seed files directory',
+});
+
+const seedWordFile = z.string().refine((value) => isSeedFile(value, '.docx'), {
+  message: 'not a Word file inside the Seed files directory',
+});
 
 /**
- * The Site settings. A link that is `null` is one the site hides, and a
- * `null` Resume leaves the download button off. A menu item names its Page
- * by address, as a Block's link does.
+ * The Site settings. A link that is `null` is one the site hides. The
+ * Resume is carried as a PDF (`resume`) and as a Word file (`resumeDocx`);
+ * either may be `null`, which leaves its download button off. A menu item
+ * names its Page by address, as a Block's link does.
  */
 export const siteSettingsSeedSchema = z.strictObject({
   description: z.string().min(1),
@@ -80,6 +86,7 @@ export const siteSettingsSeedSchema = z.strictObject({
   name: z.string().min(1),
   repoUrl: httpsUrl.nullable(),
   resume: seedPdf.nullable(),
+  resumeDocx: seedWordFile.nullable(),
   socials: z.strictObject({
     bluesky: httpsUrl.nullable(),
     github: httpsUrl,
@@ -163,11 +170,14 @@ export const loadSeed = (directory: string): Seed => ({
 
 /**
  * Every file the Seed uploads, as it names them (`files/headshot.webp`),
- * each once: the Resume, and the pictures its Pages and posts show.
+ * each once: the Resume in each format it has, and the pictures its Pages
+ * and posts show.
  */
 export const filesNamedBy = ({ pages, posts, siteSettings }: SeedContent): string[] => [
   ...new Set([
-    ...(siteSettings.resume === null ? [] : [siteSettings.resume]),
+    ...[siteSettings.resume, siteSettings.resumeDocx].flatMap((file) =>
+      file === null ? [] : [file]
+    ),
     ...pages.flatMap(picturesOnPage).map(({ file }) => file),
     ...posts.flatMap(picturesInPost).map(({ file }) => file),
   ]),

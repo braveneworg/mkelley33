@@ -5,7 +5,10 @@
 import { menuField } from '@/collections/page-blocks/fields';
 import { revalidateSiteSettings } from '@/globals/hooks/revalidate-site-settings';
 import { validateHttpsUrl, validateRequiredHttpsUrl } from '@/globals/validate-https-url';
+import { validateResumeFile } from '@/globals/validate-resume-file';
 import { previewAddress } from '@/lib/pages/page-address';
+import { DOCX_MIME_TYPE, PDF_MIME_TYPE } from '@/lib/resume-formats';
+import { RESUME_DOCX_PATH, RESUME_PATH } from '@/lib/site-config';
 
 import type { GlobalConfig } from 'payload';
 
@@ -64,14 +67,34 @@ export const SiteSettings: GlobalConfig = {
       label: 'Repository link',
       validate: validateHttpsUrl,
     },
+    // The Resume in its two formats. Both live in one uploads collection, so
+    // each slot says which kind it takes: `filterOptions` narrows the admin's
+    // picker to that kind, and the validator refuses to publish the other
+    // (why it is not left to `filterOptions`: `validate-resume-file.ts`). The
+    // PDF's field keeps the name it had before there was a second format —
+    // the live site's settings, and every kept version of them, store it
+    // under it.
     {
       name: 'resume',
       type: 'upload',
       admin: {
-        description:
-          'The PDF served at /michaux-kelley-resume.pdf. Leave empty to hide the download button.',
+        description: `The PDF served at ${RESUME_PATH}. Leave empty to hide its download button.`,
       },
+      filterOptions: { mimeType: { equals: PDF_MIME_TYPE } },
+      label: 'Resume (PDF)',
       relationTo: 'resume-files',
+      validate: validateResumeFile(PDF_MIME_TYPE, 'a PDF'),
+    },
+    {
+      name: 'resumeDocx',
+      type: 'upload',
+      admin: {
+        description: `The Word file served at ${RESUME_DOCX_PATH}. Leave empty to hide its download button.`,
+      },
+      filterOptions: { mimeType: { equals: DOCX_MIME_TYPE } },
+      label: 'Resume (DOCX)',
+      relationTo: 'resume-files',
+      validate: validateResumeFile(DOCX_MIME_TYPE, 'a Word file (.docx)'),
     },
     menuField(
       'headerMenu',

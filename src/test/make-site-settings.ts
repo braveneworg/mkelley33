@@ -16,6 +16,7 @@ export const makeSiteSettings = (
   ],
   name: 'Owner Name',
   repoUrl: 'https://example.com/repo',
+  resumeDocxUrl: '/api/resume-files/file/resume.docx',
   resumeUrl: '/api/resume-files/file/resume.pdf',
   socials: {
     bluesky: 'https://example.com/bluesky',

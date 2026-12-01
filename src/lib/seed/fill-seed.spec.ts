@@ -28,6 +28,7 @@ const seed: Seed = {
     name: 'Seed Name',
     repoUrl: null,
     resume: 'files/michaux-kelley-resume.pdf',
+    resumeDocx: null,
     socials: {
       bluesky: null,
       github: 'https://example.com/github',
@@ -39,6 +40,7 @@ const seed: Seed = {
 };
 
 const UPLOAD_ID = 'upload-1';
+const WORD_UPLOAD_ID = 'upload-2';
 const saveFailure = new Error('the database refused the save');
 
 interface Fake {
@@ -52,7 +54,7 @@ interface Fake {
  * read of the settings returns once that save has failed.
  */
 const failingPayload = (
-  recordAfterFailure: { resume?: string },
+  recordAfterFailure: { resume?: string; resumeDocx?: string },
   deleteUpload = vi.fn().mockResolvedValue({})
 ): Fake => {
   const findGlobal = vi.fn().mockResolvedValueOnce({}).mockResolvedValue(recordAfterFailure);
@@ -60,7 +62,11 @@ const failingPayload = (
     deleteUpload,
     payload: {
       countGlobalVersions: vi.fn().mockResolvedValue({ totalDocs: 0 }),
-      create: vi.fn().mockResolvedValue({ id: UPLOAD_ID }),
+      // The PDF is uploaded first, then the Word file when the Seed has one.
+      create: vi
+        .fn()
+        .mockResolvedValueOnce({ id: UPLOAD_ID })
+        .mockResolvedValue({ id: WORD_UPLOAD_ID }),
       delete: deleteUpload,
       findGlobal,
       updateGlobal: vi.fn().mockRejectedValue(saveFailure),
@@ -110,6 +116,61 @@ describe('fillSeed when the Site settings save fails', () => {
     const { payload } = failingPayload({ resume: UPLOAD_ID });
 
     await expect(fillSeed(payload, seed)).rejects.toBe(saveFailure);
+  });
+});
+
+describe('fillSeed with a Word file when the Site settings save fails', () => {
+  const withWordFile: Seed = {
+    ...seed,
+    siteSettings: { ...seed.siteSettings, resumeDocx: 'files/michaux-kelley-resume.docx' },
+  };
+
+  it('removes both files it had just uploaded', async () => {
+    const { deleteUpload, payload } = failingPayload({});
+
+    await fillSeed(payload, withWordFile).catch(() => undefined);
+
+    expect(deleteUpload.mock.calls).toEqual([
+      [{ collection: 'resume-files', id: UPLOAD_ID }],
+      [{ collection: 'resume-files', id: WORD_UPLOAD_ID }],
+    ]);
+  });
+
+  it('keeps both when the settings were saved before the failure', async () => {
+    const { deleteUpload, payload } = failingPayload({
+      resume: UPLOAD_ID,
+      resumeDocx: WORD_UPLOAD_ID,
+    });
+
+    await fillSeed(payload, withWordFile).catch(() => undefined);
+
+    expect(deleteUpload).not.toHaveBeenCalled();
+  });
+
+  /** The PDF goes up first. If the Word file then cannot, the PDF must not stay behind alone. */
+  it('removes the PDF when the Word file cannot be uploaded', async () => {
+    const deleteUpload = vi.fn().mockResolvedValue({});
+    const payload = {
+      countGlobalVersions: vi.fn().mockResolvedValue({ totalDocs: 0 }),
+      create: vi
+        .fn()
+        .mockResolvedValueOnce({ id: UPLOAD_ID })
+        .mockRejectedValue(new Error('storage refused the upload')),
+      delete: deleteUpload,
+      findGlobal: vi.fn().mockResolvedValue({}),
+      updateGlobal: vi.fn(),
+    } as unknown as Payload;
+
+    await fillSeed(payload, withWordFile).catch(() => undefined);
+
+    expect(deleteUpload.mock.calls).toEqual([[{ collection: 'resume-files', id: UPLOAD_ID }]]);
+  });
+
+  /** One cleanup failing must not stop the other, or outrank the save's failure. */
+  it('still fails with the save failure when the cleanup fails too', async () => {
+    const { payload } = failingPayload({}, vi.fn().mockRejectedValue(new Error('lock timeout')));
+
+    await expect(fillSeed(payload, withWordFile)).rejects.toBe(saveFailure);
   });
 });
 

@@ -39,7 +39,7 @@ export interface SeedReport {
    * gone adds it.
    */
   readonly skipped: string[];
-  /** How many files this run uploaded — the Resume, and the pictures Pages and posts show. */
+  /** How many files this run uploaded — the Resume's, and the pictures Pages and posts show. */
   readonly uploads: number;
 }
 
@@ -94,9 +94,27 @@ export const siteSettingsExist = async (payload: Payload): Promise<boolean> => {
   return versions.totalDocs > 0;
 };
 
+/** Uploads one of the Resume's files, or nothing when the Seed carries none. */
+const uploadResumeFile = async (
+  payload: Payload,
+  directory: string,
+  file: null | string
+): Promise<null | string> => {
+  if (file === null) {
+    return null;
+  }
+  const { id } = await payload.create({
+    collection: 'resume-files',
+    data: {},
+    filePath: path.resolve(directory, file),
+  });
+  return id;
+};
+
 /**
- * Tidies up after a failed settings save: removes the Resume that was
- * uploaded for it, so the next run does not upload a second copy beside it.
+ * Tidies up after settings that could not be created: removes the Resume
+ * files that were uploaded for them, so the next run does not upload second
+ * copies beside them.
  *
  * Two things it must not do. It must not delete an upload that is in use: a
  * save can fail after it has written the record, because the version
@@ -104,13 +122,19 @@ export const siteSettingsExist = async (payload: Payload): Promise<boolean> => {
  * reporting is the one that stopped the Seed, not the cleanup's. An upload
  * left behind is private and harmless.
  */
-const removeUnusedUpload = async (payload: Payload, uploadId: string): Promise<void> => {
+const removeUnusedUploads = async (
+  payload: Payload,
+  uploadIds: readonly string[]
+): Promise<void> => {
   try {
-    const record = await payload.findGlobal({ depth: 0, slug: SITE_SETTINGS });
-    if (record.resume === uploadId) {
-      return;
-    }
-    await payload.delete({ collection: 'resume-files', id: uploadId });
+    const { resume, resumeDocx } = await payload.findGlobal({ depth: 0, slug: SITE_SETTINGS });
+    const inUse = new Set<unknown>([resume, resumeDocx]);
+    // Each on its own: one that cannot be removed does not keep the other.
+    await Promise.allSettled(
+      uploadIds
+        .filter((id) => !inUse.has(id))
+        .map((id) => payload.delete({ collection: 'resume-files', id }))
+    );
   } catch {
     // Best effort — see above.
   }
@@ -131,19 +155,28 @@ const fillSiteSettings = async (
   if (await siteSettingsExist(payload)) {
     return null;
   }
-  // The Resume belongs to the settings that point at it, so it is uploaded
-  // only here: settings that already exist keep whatever Resume they have,
-  // including none.
-  const { footerMenu, headerMenu, resume: resumeFile, ...settings } = siteSettings;
-  const resume =
-    resumeFile === null
-      ? null
-      : await payload.create({
-          collection: 'resume-files',
-          data: {},
-          filePath: path.resolve(directory, resumeFile),
-        });
+  // The Resume belongs to the settings that point at it, so its files are
+  // uploaded only here: settings that already exist keep whatever Resume
+  // they have, in either format, including none. That holds for settings
+  // saved before the Word slot existed too — the owner fills it in the admin.
+  const {
+    footerMenu,
+    headerMenu,
+    resume: pdfFile,
+    resumeDocx: wordFile,
+    ...settings
+  } = siteSettings;
+  const uploaded: string[] = [];
+  const upload = async (file: null | string): Promise<null | string> => {
+    const id = await uploadResumeFile(payload, directory, file);
+    if (id !== null) {
+      uploaded.push(id);
+    }
+    return id;
+  };
   try {
+    const resume = await upload(pdfFile);
+    const resumeDocx = await upload(wordFile);
     // Published at once: the build that follows renders every page from them.
     await payload.updateGlobal({
       data: {
@@ -151,17 +184,16 @@ const fillSiteSettings = async (
         _status: 'published',
         footerMenu: toMenuData(footerMenu, pageIds),
         headerMenu: toMenuData(headerMenu, pageIds),
-        resume: resume?.id ?? null,
+        resume,
+        resumeDocx,
       },
       slug: SITE_SETTINGS,
     });
   } catch (error) {
-    if (resume !== null) {
-      await removeUnusedUpload(payload, resume.id);
-    }
+    await removeUnusedUploads(payload, uploaded);
     throw error;
   }
-  return resume === null ? 0 : 1;
+  return uploaded.length;
 };
 
 /** The menus the stored Site settings have never had, or none when there is no record. */

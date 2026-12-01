@@ -15,16 +15,24 @@ import {
 import { type LinkFields, resolveLink, type ResolvedLink } from '@/lib/pages/links';
 import { isPreviewing } from '@/lib/pages/preview';
 import type { SiteSettingsContent } from '@/lib/site-settings-content';
+import type { SiteSetting } from '@/payload-types';
 
 /** The CMS stores an optional link the owner left empty as '' or not at all. */
 const linkOrNull = (value: null | string | undefined): null | string =>
   value === undefined || value === null || value === '' ? null : value;
 
 /**
- * Deep enough to resolve the Resume upload into its file's address, and a
+ * Deep enough to resolve a Resume upload into its file's address, and a
  * menu item's Page into the address it is served at.
  */
 const DEPTH = 1;
+
+/**
+ * Where storage serves the upload in one of the Resume's slots. An id rather
+ * than a document means the upload could not be resolved.
+ */
+const uploadUrl = (upload: SiteSetting['resume']): null | string =>
+  typeof upload === 'object' ? linkOrNull(upload?.url) : null;
 
 /** A menu as visitors see it: without the items that currently lead nowhere. */
 const resolveMenu = (items: LinkFields[] | null | undefined): ResolvedLink[] =>
@@ -56,16 +64,26 @@ export const getSiteSettings = cache(async (): Promise<SiteSettingsContent> => {
         'otherwise publish them in the admin.'
     );
   }
-  const { description, footerMenu, headerMenu, name, repoUrl, resume, socials, tagline, title } =
-    settings;
+  const {
+    description,
+    footerMenu,
+    headerMenu,
+    name,
+    repoUrl,
+    resume,
+    resumeDocx,
+    socials,
+    tagline,
+    title,
+  } = settings;
   return {
     description,
     footerMenu: resolveMenu(footerMenu),
     headerMenu: resolveMenu(headerMenu),
     name,
     repoUrl: linkOrNull(repoUrl),
-    // An id rather than a document means the upload could not be resolved.
-    resumeUrl: typeof resume === 'object' ? linkOrNull(resume?.url) : null,
+    resumeDocxUrl: uploadUrl(resumeDocx),
+    resumeUrl: uploadUrl(resume),
     socials: {
       bluesky: linkOrNull(socials.bluesky),
       github: socials.github,

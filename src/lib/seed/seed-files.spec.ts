@@ -78,6 +78,20 @@ describe('filesNamedBy', () => {
 
     expect(filesNamedBy(twice)).toEqual(filesNamedBy(seed));
   });
+
+  /** The fill uploads what this lists, and Capture removes a file it does not. */
+  it("lists the Resume's Word file beside its PDF", () => {
+    const seed = loadSeed('seed');
+    const siteSettings = {
+      ...seed.siteSettings,
+      resume: 'files/resume.pdf',
+      resumeDocx: 'files/resume.docx',
+    };
+
+    expect(filesNamedBy({ ...seed, siteSettings })).toEqual(
+      expect.arrayContaining(['files/resume.pdf', 'files/resume.docx'])
+    );
+  });
 });
 
 const siteSettings = {
@@ -87,6 +101,7 @@ const siteSettings = {
   name: 'Owner Name',
   repoUrl: 'https://example.com/repo',
   resume: 'files/resume.pdf',
+  resumeDocx: 'files/resume.docx',
   socials: {
     bluesky: null,
     github: 'https://example.com/github',
@@ -118,12 +133,42 @@ describe('siteSettingsSeedSchema', () => {
   });
 
   /** The Seed uploads this file, so it may only name one inside `seed/files`. */
-  it.each(['../secrets.pdf', '/etc/passwd', 'files/../../x.pdf', 'files/resume.txt', 'resume.pdf'])(
-    'rejects a Resume path of %s',
-    (resume) => {
-      expect(siteSettingsSeedSchema.safeParse({ ...siteSettings, resume }).success).toBe(false);
-    }
-  );
+  it.each([
+    '../secrets.pdf',
+    '/etc/passwd',
+    'files/../../x.pdf',
+    'files/resume.txt',
+    'files/resume.docx',
+    'resume.pdf',
+  ])('rejects a Resume path of %s', (resume) => {
+    expect(siteSettingsSeedSchema.safeParse({ ...siteSettings, resume }).success).toBe(false);
+  });
+
+  /** The Word file is a slot of its own, and the owner may leave it empty. */
+  it('accepts a Seed with no Word file', () => {
+    expect(siteSettingsSeedSchema.safeParse({ ...siteSettings, resumeDocx: null }).success).toBe(
+      true
+    );
+  });
+
+  /** Each slot is served at an address that promises one kind of file. */
+  it.each([
+    '../secrets.docx',
+    '/etc/passwd',
+    'files/../../x.docx',
+    'files/resume.doc',
+    'files/resume.pdf',
+    'resume.docx',
+  ])('rejects a Word file path of %s', (resumeDocx) => {
+    expect(siteSettingsSeedSchema.safeParse({ ...siteSettings, resumeDocx }).success).toBe(false);
+  });
+
+  /** Capture writes every value out, so a Seed without the key is one it did not write. */
+  it('rejects settings that leave the Word file out', () => {
+    const { resumeDocx: _left, ...without } = siteSettings;
+
+    expect(siteSettingsSeedSchema.safeParse(without).success).toBe(false);
+  });
 
   it('rejects a menu item that points at a Page and an address', () => {
     const headerMenu = [{ label: 'both', page: 'home', url: 'https://example.com' }];

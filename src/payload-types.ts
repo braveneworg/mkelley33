@@ -1391,9 +1391,13 @@ export interface SiteSetting {
    */
   repoUrl?: string | null;
   /**
-   * The PDF served at /michaux-kelley-resume.pdf. Leave empty to hide the download button.
+   * The PDF served at /michaux-kelley-resume.pdf. Leave empty to hide its download button.
    */
   resume?: (string | null) | ResumeFile;
+  /**
+   * The Word file served at /michaux-kelley-resume.docx. Leave empty to hide its download button.
+   */
+  resumeDocx?: (string | null) | ResumeFile;
   /**
    * The links at the top of every page. An item whose Page is unpublished is hidden until the Page is published again.
    */
@@ -1450,6 +1454,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
       };
   repoUrl?: T;
   resume?: T;
+  resumeDocx?: T;
   headerMenu?:
     | T
     | {

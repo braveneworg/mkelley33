@@ -66,5 +66,7 @@ _Avoid_: resume page
 
 **Resume**:
 The downloadable file of the owner's professional history, uploaded by the
-owner. It is a separate artefact from the CV and is not generated from it.
+owner as a PDF, as a Word file (DOCX), or as both. Each format is its own
+upload with its own permanent address; neither is made from the other. It is
+a separate artefact from the CV and is not generated from it.
 _Avoid_: CV PDF

@@ -32,7 +32,7 @@ import {
 } from '@/lib/seed/seed-files';
 import { type SeedRefs, storedId, toSeedText } from '@/lib/seed/seed-text';
 import { type PictureSeed, SEED_FILES } from '@/lib/seed/seed-values';
-import { RESUME_PATH } from '@/lib/site-config';
+import { RESUME_DOCX_PATH, RESUME_PATH } from '@/lib/site-config';
 import type { Post, SiteSetting } from '@/payload-types';
 
 import type { Payload } from 'payload';
@@ -51,8 +51,9 @@ export interface Captured {
   readonly leftOut: string[];
 }
 
-/** The Resume has one address on the site, and one name in the Seed. */
+/** Each of the Resume's files has one address on the site, and one name in the Seed. */
 const RESUME_FILE = `${SEED_FILES}${RESUME_PATH.slice(1)}`;
+const RESUME_DOCX_FILE = `${SEED_FILES}${RESUME_DOCX_PATH.slice(1)}`;
 
 /** What every part of a Capture reads through. */
 interface Reading {
@@ -106,22 +107,29 @@ const captureMenu = (menu: null | StoredLink[] | undefined, refs: SeedRefs): Lin
     return link === null ? [] : [link];
   });
 
-const captureResume = async (
+/**
+ * One of the Resume's files, under the name the Seed fixes for it, or null
+ * when its slot is empty. `what` is how the owner is told about one whose
+ * upload is gone.
+ */
+const captureResumeFile = async (
   { files, leftOut, payload }: Reading,
-  resume: SiteSetting['resume']
+  slot: SiteSetting['resume'],
+  name: string,
+  what: string
 ): Promise<null | string> => {
-  const id = storedId(resume);
+  const id = storedId(slot);
   if (id === '') {
     return null;
   }
   const { docs } = await payload.find({ collection: 'resume-files', ...withId(id) });
   const upload = docs[0];
   if (upload === undefined) {
-    leftOut.push('site settings: the Resume: its upload is gone');
+    leftOut.push(`site settings: ${what}: its upload is gone`);
     return null;
   }
   const bytes = await readUpload(payload, payload.collections['resume-files'].config, upload);
-  return files.addAs(bytes, RESUME_FILE);
+  return files.addAs(bytes, name);
 };
 
 const captureSiteSettings = async (reading: Reading): Promise<SiteSettingsSeed> => {
@@ -139,7 +147,13 @@ const captureSiteSettings = async (reading: Reading): Promise<SiteSettingsSeed> 
     headerMenu: captureMenu(settings.headerMenu, refsFor(reading, 'site settings header menu')),
     name,
     repoUrl: orNull(settings.repoUrl),
-    resume: await captureResume(reading, settings.resume),
+    resume: await captureResumeFile(reading, settings.resume, RESUME_FILE, 'the Resume'),
+    resumeDocx: await captureResumeFile(
+      reading,
+      settings.resumeDocx,
+      RESUME_DOCX_FILE,
+      "the Resume's Word file"
+    ),
     socials: {
       bluesky: orNull(socials.bluesky),
       github: socials.github,
