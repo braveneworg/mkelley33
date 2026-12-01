@@ -23,6 +23,38 @@ test('the home Page renders its Blocks from the Seed', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'cat ./about.md' })).toBeVisible();
 });
 
+/**
+ * The caret is a border the stylesheet animates, so only a browser can say
+ * when it shows. The clock is moved by hand instead of waited on: the caret
+ * is read in the dark half of each of its first three seconds, and once
+ * more in what would be the dark half of a fourth.
+ */
+test("the Hero's caret blinks three times and then stays lit", async ({ page }) => {
+  await page.goto('/');
+
+  const caretIsLit = await page.getByText('$ whoami', { exact: true }).evaluate((line) => {
+    // A slow run can get here after the blinking has ended; start it again.
+    line.classList.remove('typewriter');
+    line.getAnimations();
+    line.classList.add('typewriter');
+    const blink = line
+      .getAnimations()
+      .find(
+        (animation) =>
+          animation instanceof CSSAnimation && animation.animationName === 'caret-blink'
+      );
+    blink?.pause();
+    const caretAt = (milliseconds: number): string => {
+      if (blink) blink.currentTime = milliseconds;
+      return getComputedStyle(line).borderRightColor;
+    };
+    const lit = caretAt(250);
+    return [750, 1750, 2750, 3750].map((milliseconds) => caretAt(milliseconds) === lit);
+  });
+
+  expect(caretIsLit).toEqual([false, false, false, true]);
+});
+
 test('the headshot the Seed uploaded is served', async ({ page }) => {
   await page.goto('/');
 

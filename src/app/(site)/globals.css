@@ -50,7 +50,10 @@
    Hero's command line is the owner's to edit. The box is as wide as its
    text, and the animation raises a ceiling over it by one character per
    step: the caret follows the text out and stops where the text does. Past
-   forty characters a line simply appears whole when the animation ends. */
+   forty characters a line simply appears whole when the animation ends.
+   The caret blinks three times from the moment the line starts and then
+   stays lit: the blink's keyframes only take the colour away, so when they
+   run out the border is its own colour again. */
 @utility typewriter {
   display: inline-block;
   overflow: hidden;
@@ -60,7 +63,7 @@
   max-width: 100%;
   animation:
     typing 6s steps(40, end),
-    caret-blink 1s step-end infinite;
+    caret-blink 1s step-end 3;
 }
 
 @utility scanlines {
