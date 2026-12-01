@@ -14,7 +14,7 @@ import type { ContactReason } from '@/lib/validation/contact';
  * recommended event name for lead-form submissions.
  */
 interface AnalyticsEventMap {
-  cv_download: { format: 'pdf' };
+  cv_download: { format: 'docx' | 'pdf' };
   generate_lead: { reason: ContactReason };
   newsletter_signup: Record<string, never>;
   request_quote_click: { service: string };

@@ -5,8 +5,9 @@
 import type { Block } from 'payload';
 
 /**
- * The button that downloads the Resume. It has nothing to type: the file is
- * the one in Site settings, and with none there the button is not shown.
+ * The buttons that download the Resume, one for each format Site settings
+ * hold: a PDF, a Word file, or both. It has nothing to type: the files are
+ * the ones in Site settings, and with neither there no button is shown.
  */
 export const ResumeDownloadBlock: Block = {
   slug: 'resumeDownload',

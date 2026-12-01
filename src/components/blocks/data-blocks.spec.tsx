@@ -172,19 +172,63 @@ describe('Picture', () => {
 });
 
 describe('ResumeDownload', () => {
-  it('links to the permanent address of the Resume', async () => {
-    vi.mocked(getSiteSettings).mockResolvedValue({ resumeUrl: '/api/x.pdf' } as never);
+  const both = { resumeDocxUrl: '/api/x.docx', resumeUrl: '/api/x.pdf' };
+  const pdfLink = () => screen.queryByRole('link', { name: /download \(pdf\)/i });
+  const wordLink = () => screen.queryByRole('link', { name: /download \(docx\)/i });
+
+  it('links to the permanent address of the PDF', async () => {
+    vi.mocked(getSiteSettings).mockResolvedValue(both as never);
 
     render(await ResumeDownload());
 
-    expect(screen.getByRole('link', { name: /download resume \(pdf\)/i })).toHaveAttribute(
-      'href',
-      '/michaux-kelley-resume.pdf'
-    );
+    expect(pdfLink()).toHaveAttribute('href', '/michaux-kelley-resume.pdf');
   });
 
-  it('shows nothing when Site settings hold no Resume', async () => {
-    vi.mocked(getSiteSettings).mockResolvedValue({ resumeUrl: null } as never);
+  it('links to the permanent address of the Word file', async () => {
+    vi.mocked(getSiteSettings).mockResolvedValue(both as never);
+
+    render(await ResumeDownload());
+
+    expect(wordLink()).toHaveAttribute('href', '/michaux-kelley-resume.docx');
+  });
+
+  it('offers no Word file when Site settings hold only a PDF', async () => {
+    vi.mocked(getSiteSettings).mockResolvedValue({ ...both, resumeDocxUrl: null } as never);
+
+    render(await ResumeDownload());
+
+    expect(wordLink()).not.toBeInTheDocument();
+  });
+
+  it('still offers the PDF when Site settings hold no Word file', async () => {
+    vi.mocked(getSiteSettings).mockResolvedValue({ ...both, resumeDocxUrl: null } as never);
+
+    render(await ResumeDownload());
+
+    expect(pdfLink()).toBeInTheDocument();
+  });
+
+  it('offers no PDF when Site settings hold only a Word file', async () => {
+    vi.mocked(getSiteSettings).mockResolvedValue({ ...both, resumeUrl: null } as never);
+
+    render(await ResumeDownload());
+
+    expect(pdfLink()).not.toBeInTheDocument();
+  });
+
+  it('still offers the Word file when Site settings hold no PDF', async () => {
+    vi.mocked(getSiteSettings).mockResolvedValue({ ...both, resumeUrl: null } as never);
+
+    render(await ResumeDownload());
+
+    expect(wordLink()).toBeInTheDocument();
+  });
+
+  it('shows nothing when Site settings hold neither', async () => {
+    vi.mocked(getSiteSettings).mockResolvedValue({
+      resumeDocxUrl: null,
+      resumeUrl: null,
+    } as never);
 
     const { container } = render(await ResumeDownload());
 

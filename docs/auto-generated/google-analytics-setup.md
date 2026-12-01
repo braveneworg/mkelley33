@@ -163,12 +163,12 @@ _whether a form actually submitted_. That's §4.
 
 ## 4. The conversion events (implemented)
 
-| Event                 | Fires when                         | Params                              | Where                                           |
-| --------------------- | ---------------------------------- | ----------------------------------- | ----------------------------------------------- |
-| `request_quote_click` | "Request a quote →" CTA is clicked | `service` (slug of the service)     | `src/components/services/quote-cta.tsx`         |
-| `cv_download`         | "Download PDF ↓" is clicked on /cv | `format: 'pdf'`                     | `src/components/cv/cv-download-link.tsx`        |
-| `generate_lead`       | Contact form submit **succeeds**   | `reason` (`general`, `services`, …) | `src/components/contact/contact-form.tsx`       |
-| `newsletter_signup`   | Newsletter subscribe **succeeds**  | none                                | `src/components/newsletter/newsletter-form.tsx` |
+| Event                 | Fires when                                                  | Params                              | Where                                           |
+| --------------------- | ----------------------------------------------------------- | ----------------------------------- | ----------------------------------------------- |
+| `request_quote_click` | "Request a quote →" CTA is clicked                          | `service` (slug of the service)     | `src/components/services/quote-cta.tsx`         |
+| `cv_download`         | "Download (PDF) ↓" or "Download (DOCX) ↓" is clicked on /cv | `format` (`pdf` or `docx`)          | `src/components/cv/cv-download-link.tsx`        |
+| `generate_lead`       | Contact form submit **succeeds**                            | `reason` (`general`, `services`, …) | `src/components/contact/contact-form.tsx`       |
+| `newsletter_signup`   | Newsletter subscribe **succeeds**                           | none                                | `src/components/newsletter/newsletter-form.tsx` |
 
 Design notes:
 

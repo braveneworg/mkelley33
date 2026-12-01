@@ -7,13 +7,44 @@
 import { BUTTON_LINK_CLASSES } from '@/components/ui/button-link';
 import { trackEvent } from '@/lib/analytics';
 
-export const CvDownloadLink = ({ resumePdf }: { resumePdf: string }) => (
+interface CvDownloadLinkProps {
+  /** Where the Resume is served as a Word file. Left out, that button is not shown. */
+  resumeDocx?: string;
+  /** Where the Resume is served as a PDF. Left out, that button is not shown. */
+  resumePdf?: string;
+}
+
+interface DownloadButtonProps {
+  format: 'docx' | 'pdf';
+  href: string;
+  label: string;
+}
+
+const DownloadButton = ({ format, href, label }: DownloadButtonProps) => (
   <a
-    className={`${BUTTON_LINK_CLASSES} mt-5 print:hidden`}
+    className={BUTTON_LINK_CLASSES}
     download
-    href={resumePdf}
-    onClick={() => trackEvent('cv_download', { format: 'pdf' })}
+    href={href}
+    onClick={() => trackEvent('cv_download', { format })}
   >
-    Download Resume (PDF) ↓
+    {label}
   </a>
 );
+
+/**
+ * The buttons that download the Resume, one for each format it is given.
+ * With neither there is nothing to download, and nothing is rendered.
+ */
+export const CvDownloadLink = ({ resumeDocx, resumePdf }: CvDownloadLinkProps) => {
+  if (!resumePdf && !resumeDocx) {
+    return null;
+  }
+  return (
+    <div className="mt-5 flex flex-wrap gap-3 print:hidden">
+      {resumePdf ? <DownloadButton format="pdf" href={resumePdf} label="Download (PDF) ↓" /> : null}
+      {resumeDocx ? (
+        <DownloadButton format="docx" href={resumeDocx} label="Download (DOCX) ↓" />
+      ) : null}
+    </div>
+  );
+};
