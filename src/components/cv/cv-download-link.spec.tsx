@@ -42,6 +42,43 @@ describe('CvDownloadLink', () => {
     expect(link()).toHaveAttribute('download');
   });
 
+  /**
+   * The owner's shorter label is what is shown. Read out of context — a
+   * screen reader's list of links — "Download (PDF)" does not say what is
+   * downloaded, so the name a screen reader hears says it is the Resume.
+   */
+  it.each([
+    ['pdf', 'Resume: Download (PDF) ↓'],
+    ['Word file', 'Resume: Download (DOCX) ↓'],
+  ])('names the %s link as the Resume for a screen reader', (_format, name) => {
+    render(<CvDownloadLink resumeDocx={DOCX} resumePdf={PDF} />);
+
+    expect(screen.getByRole('link', { name })).toBeInTheDocument();
+  });
+
+  /** The added word is for screen readers alone: sighted visitors see the short label. */
+  it('keeps the word "Resume" out of what is shown', () => {
+    render(<CvDownloadLink resumeDocx={DOCX} resumePdf={PDF} />);
+
+    expect(screen.getAllByText('Resume:').map(({ className }) => className)).toEqual([
+      'sr-only',
+      'sr-only',
+    ]);
+  });
+
+  /**
+   * Someone using voice control says the words they can see. The name must
+   * still hold the shown label whole, or "click Download PDF" finds nothing.
+   */
+  it.each([
+    ['pdf', pdfLink, 'Download (PDF) ↓'],
+    ['Word file', wordLink, 'Download (DOCX) ↓'],
+  ])('keeps the shown %s label whole inside that name', (_format, link, shown) => {
+    render(<CvDownloadLink resumeDocx={DOCX} resumePdf={PDF} />);
+
+    expect(link()).toHaveAccessibleName(expect.stringContaining(shown));
+  });
+
   it('renders no Word link when there is no Word file', () => {
     render(<CvDownloadLink resumePdf={PDF} />);
 

@@ -17,9 +17,18 @@ interface CvDownloadLinkProps {
 interface DownloadButtonProps {
   format: 'docx' | 'pdf';
   href: string;
+  /** What is shown. A screen reader hears it after the word "Resume". */
   label: string;
 }
 
+/**
+ * The shown label is the owner's short one, which does not say what is
+ * downloaded once it is read apart from the page — in a screen reader's
+ * list of links, say. So the link's name starts with "Resume", for screen
+ * readers only. It is added in front rather than worked into the label, so
+ * the name still holds the shown words whole: voice control finds a link by
+ * the words on the screen (WCAG 2.5.3).
+ */
 const DownloadButton = ({ format, href, label }: DownloadButtonProps) => (
   <a
     className={BUTTON_LINK_CLASSES}
@@ -27,7 +36,8 @@ const DownloadButton = ({ format, href, label }: DownloadButtonProps) => (
     href={href}
     onClick={() => trackEvent('cv_download', { format })}
   >
-    {label}
+    {/* The space sits outside the hidden word: inside it, some name computations drop it. */}
+    <span className="sr-only">Resume:</span> {label}
   </a>
 );
 
