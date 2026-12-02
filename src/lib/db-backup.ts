@@ -65,7 +65,7 @@ export const latestArchive = (names: readonly string[]): string | undefined =>
   names.filter(isArchiveName).sort().at(-1);
 
 /** What pnpm puts between its own arguments and a script's, and hands to the script too. */
-const ARGUMENT_SEPARATOR = '--';
+export const ARGUMENT_SEPARATOR = '--';
 
 /**
  * The path a restore was asked for, from the arguments after the script's

@@ -122,6 +122,12 @@ The owner picks from the kinds the design system offers. A new kind is a PR.
   owner: with Site settings unpublished, or holding unpublished changes, the
   menus wait and the run says why. (Owner, 2026-11-23.)
 - No reset command exists.
+- One Page can be replaced from the Seed on purpose.
+  `pnpm seed:replace <address>` puts the Seed's copy over the Page that
+  exists and publishes it. The Page keeps its id, and what it replaced
+  stays in its version history. It is a command of its own that takes one
+  named Page: `pnpm seed` stays fill-only. (Owner, 2026-12-01, to bring the
+  CV up to a new Resume without typing it into the admin.)
 - The admin account stays with the existing `seed:first-user`.
 - The first Seed is written from today's hard-coded content. Existing Posts
   arrive with the first Capture.

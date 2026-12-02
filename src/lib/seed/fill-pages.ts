@@ -6,6 +6,8 @@
  * The Pages half of the fill. A Page that is missing is created, published,
  * with the pictures its Blocks show uploaded alongside it; a Page that
  * exists — published, draft or unpublished — is left exactly as it is.
+ * Putting the Seed's copy over a Page that exists is a different command,
+ * asked for by name (`replace-page.ts`), and shares only `toPageData`.
  */
 
 import { inOrder } from '@/lib/seed/in-order';
@@ -156,6 +158,19 @@ const toBlockData = async (block: BlockSeed, refs: StoredRefs) => {
   }
 };
 
+/**
+ * A Page as Payload stores it, published: its Blocks with the Seed's names
+ * turned into ids, and everything else as the Seed has it.
+ */
+export const toPageData = async ({ blocks, ...page }: PageSeed, refs: StoredRefs) => {
+  const stored = [];
+  // One at a time: a Page's pictures are uploaded in the order it shows them.
+  for (const block of blocks) {
+    stored.push(await toBlockData(block, refs));
+  }
+  return { ...page, _status: 'published' as const, blocks: stored };
+};
+
 /** True when visitors are served the Page with this id. */
 const isPublished = async (payload: Payload, id: string): Promise<boolean> => {
   const page = await payload.findByID({ collection: PAGES, depth: 0, draft: false, id });
@@ -198,7 +213,7 @@ interface Run {
  */
 const savePage = (
   { directory, pageIds, payload }: Pick<Run, 'directory' | 'pageIds' | 'payload'>,
-  { blocks, slug, ...page }: PageSeed,
+  page: PageSeed,
   shell?: string
 ): Promise<{ saved: string; uploads: string[] }> =>
   withPictures(
@@ -206,16 +221,11 @@ const savePage = (
     directory,
     async () =>
       shell === undefined
-        ? (await findPageId(payload, slug)) !== null
+        ? (await findPageId(payload, page.slug)) !== null
         : await isPublished(payload, shell),
     async (upload) => {
-      const stored = [];
-      // One at a time: a Page's pictures are uploaded in the order it shows them.
-      for (const block of blocks) {
-        stored.push(await toBlockData(block, { pageIds, upload }));
-      }
       // Published at once: the build that follows renders every Page from them.
-      const data = { ...page, _status: 'published' as const, blocks: stored, slug };
+      const data = await toPageData(page, { pageIds, upload });
       const { id } =
         shell === undefined
           ? await payload.create({ collection: PAGES, data })
