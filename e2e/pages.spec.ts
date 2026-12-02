@@ -92,8 +92,29 @@ test('the CV shows the text the Seed carries', async ({ page }) => {
 
   await expect(page.getByRole('heading', { level: 2, name: 'Professional summary' })).toBeVisible();
   await expect(
-    page.getByText(/^Senior full-stack software engineer with 10\+ years/)
+    page.getByText(/^Senior full-stack software engineer, forward deployed, with 10\+ years/)
   ).toBeVisible();
+});
+
+/**
+ * The Seed's CV carries links as well. One to an address elsewhere is stored
+ * as it is written; one to a Page is named by its address in the Seed and
+ * stored as an id by the fill, so only a filled database shows it resolves.
+ */
+test('a link in the CV to an address elsewhere leaves the site', async ({ page }) => {
+  await page.goto('/cv');
+
+  await expect(
+    page.getByRole('main').getByRole('link', { name: /^github\.com\/braveneworg\/vulns-scanner/ })
+  ).toHaveAttribute('href', 'https://github.com/braveneworg/vulns-scanner');
+});
+
+test('a link in the CV to a Page leads to that Page', async ({ page }) => {
+  await page.goto('/cv');
+
+  await expect(
+    page.getByRole('main').getByRole('link', { exact: true, name: 'mkelley33.com' })
+  ).toHaveAttribute('href', '/blog');
 });
 
 /**
