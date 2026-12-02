@@ -20,8 +20,16 @@ import {
   whyMenusMustWait,
 } from '@/lib/seed/fill-seed';
 import type { Seed } from '@/lib/seed/seed-files';
+import type { SiteSetting } from '@/payload-types';
 
 import type { Payload } from 'payload';
+
+/**
+ * What a Resume slot in the Site settings points at: `attached` when the
+ * upload is there, `dangling` when it is gone, `none` when the slot is
+ * empty.
+ */
+export type ResumeSlot = 'attached' | 'dangling' | 'none';
 
 export interface SeedInspection {
   /**
@@ -36,11 +44,10 @@ export interface SeedInspection {
   readonly missing: string[];
   /** Seed records the database has. A fill would leave these alone. */
   readonly present: string[];
-  /**
-   * The Resume the Site settings point at: `attached` when the upload is
-   * there, `dangling` when it is gone, `none` when they point at nothing.
-   */
-  readonly resume: 'attached' | 'dangling' | 'none';
+  /** The Resume's PDF, as the Site settings point at it. */
+  readonly resume: ResumeSlot;
+  /** The Resume's Word file, as the Site settings point at it. */
+  readonly resumeDocx: ResumeSlot;
   /**
    * `missing` — never saved. `draft-only` — saved, never published.
    * `unpublished` — published once and then unpublished; visitors still get
@@ -48,9 +55,9 @@ export interface SeedInspection {
    */
   readonly siteSettings: 'draft-only' | 'missing' | 'published' | 'unpublished';
   /**
-   * Resume uploads the Site settings do not point at. A Seed that failed
-   * after uploading leaves one; so does replacing the Resume in the admin.
-   * They are private, and the owner can delete them there.
+   * Resume uploads neither slot of the Site settings points at. A Seed that
+   * failed after uploading leaves one; so does replacing a Resume file in
+   * the admin. They are private, and the owner can delete them there.
    */
   readonly unattachedResumeFiles: number;
 }
@@ -68,6 +75,17 @@ const statusOf = (
     return 'draft-only';
   }
   return record._status === 'published' ? 'published' : 'unpublished';
+};
+
+const slotOf = async (payload: Payload, slot: SiteSetting['resume']): Promise<ResumeSlot> => {
+  if (typeof slot !== 'string') {
+    return 'none';
+  }
+  const { totalDocs } = await payload.count({
+    collection: 'resume-files',
+    where: { id: { equals: slot } },
+  });
+  return totalDocs > 0 ? 'attached' : 'dangling';
 };
 
 /** Reads only. Safe to run against any database, as often as needed. */
@@ -93,19 +111,17 @@ export const inspectSeed = async (payload: Payload, seed: Seed): Promise<SeedIns
   }
 
   const record = await payload.findGlobal({ depth: 0, slug: SITE_SETTINGS });
-  const resumeId = typeof record.resume === 'string' ? record.resume : null;
+  const resume = await slotOf(payload, record.resume);
+  const resumeDocx = await slotOf(payload, record.resumeDocx);
   const uploads = await payload.count({ collection: 'resume-files' });
-  const attached =
-    resumeId === null
-      ? 0
-      : (await payload.count({ collection: 'resume-files', where: { id: { equals: resumeId } } }))
-          .totalDocs;
+  const attached = [resume, resumeDocx].filter((slot) => slot === 'attached').length;
 
   return {
     menusMustWait: newMenus.length === 0 ? null : await whyMenusMustWait(payload),
     missing,
     present,
-    resume: resumeId === null ? 'none' : attached > 0 ? 'attached' : 'dangling',
+    resume,
+    resumeDocx,
     siteSettings: statusOf(settingsExist, record),
     unattachedResumeFiles: uploads.totalDocs - attached,
   };

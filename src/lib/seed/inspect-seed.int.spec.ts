@@ -12,6 +12,7 @@ import { loadSeed } from '@/lib/seed/seed-files';
 import type { Seed } from '@/lib/seed/seed-files';
 import { paragraph, richText } from '@/test/lexical';
 import { createTestPayload } from '@/test/payload-harness';
+import { uploadWordFile } from '@/test/word-file';
 
 import type { MongooseAdapter } from '@payloadcms/db-mongodb';
 import type { Payload } from 'payload';
@@ -20,9 +21,16 @@ let payload: Payload;
 let reset: () => Promise<void>;
 let teardown: () => Promise<void>;
 
-/** The committed Seed, with a post: it carries none until the first Capture. */
+const committed = loadSeed('seed');
+
+/**
+ * The committed Seed, with a post: it carries none until the first Capture.
+ * And with the PDF as its only Resume, whether or not a Capture has brought
+ * a Word file in since — these specs attach their own.
+ */
 const seed: Seed = {
-  ...loadSeed('seed'),
+  ...committed,
+  siteSettings: { ...committed.siteSettings, resumeDocx: null },
   posts: [
     {
       body: richText(paragraph('Hello.')),
@@ -145,6 +153,51 @@ describe('inspectSeed on Site settings that have never had a menu', () => {
     const { menusMustWait } = await inspectSeed(payload, seed);
 
     expect(menusMustWait).toContain('Site settings are unpublished');
+  });
+});
+
+describe("inspectSeed and the Resume's Word file", () => {
+  const attachWordFile = async (): Promise<string> => {
+    const { id } = await uploadWordFile(payload, 'resume.docx');
+    await payload.updateGlobal({
+      data: { _status: 'published', resumeDocx: id },
+      slug: 'site-settings',
+    });
+    return id;
+  };
+
+  it('reports none while the slot is empty', async () => {
+    await fillSeed(payload, seed);
+
+    await expect(inspectSeed(payload, seed)).resolves.toMatchObject({ resumeDocx: 'none' });
+  });
+
+  it('reports the one the Site settings point at as attached', async () => {
+    await fillSeed(payload, seed);
+    await attachWordFile();
+
+    await expect(inspectSeed(payload, seed)).resolves.toMatchObject({ resumeDocx: 'attached' });
+  });
+
+  /** It is in use, so it is not one of the uploads "nothing points at". */
+  it('does not count an attached Word file as unattached', async () => {
+    await fillSeed(payload, seed);
+    await attachWordFile();
+
+    await expect(inspectSeed(payload, seed)).resolves.toMatchObject({
+      unattachedResumeFiles: 0,
+    });
+  });
+
+  it('reports one whose upload is gone as dangling', async () => {
+    await fillSeed(payload, seed);
+    const id = await attachWordFile();
+    await payload.delete({ collection: 'resume-files', id });
+
+    await expect(inspectSeed(payload, seed)).resolves.toMatchObject({
+      resume: 'attached',
+      resumeDocx: 'dangling',
+    });
   });
 });
 

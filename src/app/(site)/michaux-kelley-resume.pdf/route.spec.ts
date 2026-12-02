@@ -75,7 +75,10 @@ describe('GET /michaux-kelley-resume.pdf', () => {
     });
   });
 
-  /** An empty slot is the owner's choice, and the address then has nothing behind it. */
+  /**
+   * An empty slot is the owner's choice, and the address then has nothing
+   * behind it — a Word file in the other slot does not stand in for the PDF.
+   */
   it('answers 404 when no Resume is uploaded', async () => {
     getSiteSettings.mockResolvedValue(makeSiteSettings({ resumeUrl: null }));
 

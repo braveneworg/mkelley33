@@ -5,20 +5,24 @@
 import { BlockSection } from '@/components/blocks/block-section';
 import { CvDownloadLink } from '@/components/cv/cv-download-link';
 import { getSiteSettings } from '@/lib/repositories/site-settings';
-import { RESUME_PATH } from '@/lib/site-config';
+import { RESUME_DOCX_PATH, RESUME_PATH } from '@/lib/site-config';
 
 /**
- * The button that downloads the Resume from its permanent address. With no
- * Resume in Site settings there is nothing to download, and no button.
+ * The buttons that download the Resume from its permanent addresses: one for
+ * each format Site settings hold, the PDF and the Word file. With neither
+ * there is nothing to download, and nothing is shown.
  */
 export const ResumeDownload = async () => {
-  const { resumeUrl } = await getSiteSettings();
-  if (resumeUrl === null) {
+  const { resumeDocxUrl, resumeUrl } = await getSiteSettings();
+  if (resumeUrl === null && resumeDocxUrl === null) {
     return null;
   }
   return (
     <BlockSection>
-      <CvDownloadLink resumePdf={RESUME_PATH} />
+      <CvDownloadLink
+        resumeDocx={resumeDocxUrl === null ? undefined : RESUME_DOCX_PATH}
+        resumePdf={resumeUrl === null ? undefined : RESUME_PATH}
+      />
     </BlockSection>
   );
 };

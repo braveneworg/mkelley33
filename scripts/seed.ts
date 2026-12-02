@@ -34,8 +34,15 @@ const CHECK_ONLY = process.argv.includes('--check');
 const check = async (): Promise<void> => {
   const seed = loadSeed(SEED_DIRECTORY);
   const payload = await getPayload({ config });
-  const { menusMustWait, missing, present, resume, siteSettings, unattachedResumeFiles } =
-    await inspectSeed(payload, seed);
+  const {
+    menusMustWait,
+    missing,
+    present,
+    resume,
+    resumeDocx,
+    siteSettings,
+    unattachedResumeFiles,
+  } = await inspectSeed(payload, seed);
   console.info(
     [
       'seed check — nothing was written',
@@ -44,6 +51,7 @@ const check = async (): Promise<void> => {
       ...(menusMustWait === null ? [] : [`  the menus would wait: ${menusMustWait}`]),
       `  site settings: ${siteSettings}`,
       `  resume: ${resume}`,
+      `  resume (docx): ${resumeDocx}`,
       `  resume uploads nothing points at: ${unattachedResumeFiles}`,
     ].join('\n')
   );

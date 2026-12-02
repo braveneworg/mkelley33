@@ -81,9 +81,13 @@ binding. Everything below it applies only once the thing it names exists.
   `restore-media.ts` puts one back. Their specs run against real files in a
   temporary directory and `fake-blob-store.ts`, never a network.
 - Loose modules for cross-cutting concerns: `site-config.ts` (what stays in
-  code — the domain, the Resume's permanent address and `handle`; the
+  code — the domain, the Resume's two permanent addresses and `handle`; the
   owner's identity, links and menus are Site settings, read through `repositories/site-settings.ts`, with
   their type and the social-link list in `site-settings-content.ts`),
+  `resume-formats.ts` (the Resume's two formats, PDF and Word: the MIME type,
+  the address and the Site settings slot of each — the uploads collection,
+  the slots and the routes all read it) and `serve-resume.ts` (what both of
+  its routes answer with),
   `https-url.ts` (the one rule for a link the owner types),
   `json-ld.ts`, `rss.ts`, `highlight.ts`, `newsletter-tokens.ts`,
   `services-content.ts` (the `ServiceContent` type), and

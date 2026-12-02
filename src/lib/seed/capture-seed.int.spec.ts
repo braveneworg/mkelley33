@@ -16,6 +16,7 @@ import { knownSeedFiles, writeSeed } from '@/lib/seed/write-seed';
 import type { Page } from '@/payload-types';
 import { docLink, paragraph, richText } from '@/test/lexical';
 import { createTestPayload } from '@/test/payload-harness';
+import { uploadWordFile, wordFileBytes } from '@/test/word-file';
 
 import type { Payload } from 'payload';
 
@@ -495,6 +496,74 @@ describe('captureSeed on Site settings', () => {
     const { leftOut } = await capture();
 
     expect(leftOut).toEqual(['site settings: the Resume: its upload is gone']);
+  });
+
+  /** What the owner does in the admin: upload the Word file, pick it, publish. */
+  const publishWordFile = async (): Promise<string> => {
+    const { id } = await uploadWordFile(payload, 'uploaded-under-any-name.docx');
+    await payload.updateGlobal({
+      data: { _status: 'published', resumeDocx: id },
+      slug: 'site-settings',
+    });
+    return id;
+  };
+
+  /** One address on the site, so one name in the Seed, whatever the upload was called. */
+  it("names the Resume's Word file after its permanent address", async () => {
+    await publishWordFile();
+
+    const { content } = await capture();
+
+    expect(content.siteSettings.resumeDocx).toBe('files/michaux-kelley-resume.docx');
+  });
+
+  it('takes the Word file with the bytes it has', async () => {
+    await publishWordFile();
+
+    const { files } = await capture();
+
+    expect(files.get('files/michaux-kelley-resume.docx')).toEqual(wordFileBytes());
+  });
+
+  it('keeps the PDF beside the Word file', async () => {
+    await publishWordFile();
+
+    const { content } = await capture();
+
+    expect(content.siteSettings.resume).toBe('files/michaux-kelley-resume.pdf');
+  });
+
+  /** What Capture writes, the fill must be able to read back. */
+  it('writes a Seed with a Word file that loads again', async () => {
+    await publishWordFile();
+
+    await writeSeed(directory, await capture());
+
+    expect(loadSeed(directory).siteSettings.resumeDocx).toBe('files/michaux-kelley-resume.docx');
+  });
+
+  it('carries no Word file when the owner has taken it down', async () => {
+    await publishWordFile();
+    await payload.updateGlobal({
+      data: { _status: 'published', resumeDocx: null },
+      slug: 'site-settings',
+    });
+
+    const { content, files } = await capture();
+
+    expect([
+      content.siteSettings.resumeDocx,
+      files.has('files/michaux-kelley-resume.docx'),
+    ]).toEqual([null, false]);
+  });
+
+  it('says that the Word file was left out when its upload is gone', async () => {
+    const id = await publishWordFile();
+    await payload.delete({ collection: 'resume-files', id });
+
+    const { leftOut } = await capture();
+
+    expect(leftOut).toEqual(["site settings: the Resume's Word file: its upload is gone"]);
   });
 
   it('carries no link the owner has cleared', async () => {

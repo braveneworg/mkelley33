@@ -4,6 +4,10 @@
 
 // @vitest-environment node
 
+import { copyFileSync, cpSync, mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+
 import { findPublishedPage } from '@/collections/published-page';
 import { findPublishedSiteSettings } from '@/globals/published-site-settings';
 import { pageLabel } from '@/lib/seed/fill-pages';
@@ -12,6 +16,7 @@ import { loadSeed } from '@/lib/seed/seed-files';
 import type { Seed } from '@/lib/seed/seed-files';
 import { docLink, paragraph as words, richText } from '@/test/lexical';
 import { createTestPayload } from '@/test/payload-harness';
+import { uploadWordFile, WORD_FILE } from '@/test/word-file';
 
 import type { MongooseAdapter } from '@payloadcms/db-mongodb';
 import type { Payload } from 'payload';
@@ -124,6 +129,7 @@ const seed: Seed = {
     name: 'Seed Name',
     repoUrl: null,
     resume: 'files/michaux-kelley-resume.pdf',
+    resumeDocx: null,
     socials: {
       bluesky: null,
       github: 'https://example.com/github',
@@ -132,6 +138,22 @@ const seed: Seed = {
     tagline: 'seed tagline',
     title: 'seed title',
   },
+};
+
+/**
+ * The same Seed with a Word file beside the PDF, in a directory of its own:
+ * the committed Seed carries none until the owner uploads one and captures
+ * it. The caller removes the directory.
+ */
+const seedWithWordFile = (): Seed => {
+  const directory = mkdtempSync(path.join(tmpdir(), 'seed-with-word-file-'));
+  cpSync('seed/files', path.join(directory, 'files'), { recursive: true });
+  copyFileSync(WORD_FILE, path.join(directory, 'files/michaux-kelley-resume.docx'));
+  return {
+    ...seed,
+    directory,
+    siteSettings: { ...seed.siteSettings, resumeDocx: 'files/michaux-kelley-resume.docx' },
+  };
 };
 
 const serviceNames = async (): Promise<string[]> => {
@@ -278,11 +300,88 @@ describe('fillSeed on an empty database', () => {
     expect(report.skipped).toEqual([]);
   });
 
+  it('uploads no Word file when the Seed carries none', async () => {
+    await fillSeed(payload, seed);
+
+    await expect(payload.findGlobal({ depth: 0, slug: 'site-settings' })).resolves.toMatchObject({
+      resumeDocx: null,
+    });
+  });
+
   it('uploads no Resume when the Seed carries none', async () => {
     await fillSeed(payload, { ...seed, siteSettings: { ...seed.siteSettings, resume: null } });
 
     await expect(payload.count({ collection: 'resume-files' })).resolves.toMatchObject({
       totalDocs: 0,
+    });
+  });
+});
+
+describe('fillSeed with a Seed that carries the Resume as a Word file too', () => {
+  let withWordFile: Seed;
+
+  beforeEach(() => {
+    withWordFile = seedWithWordFile();
+  });
+
+  afterEach(() => {
+    rmSync(withWordFile.directory, { force: true, recursive: true });
+  });
+
+  it('uploads the Word file and points Site settings at it', async () => {
+    await fillSeed(payload, withWordFile);
+
+    const settings = await payload.findGlobal({ depth: 1, slug: 'site-settings' });
+    expect(settings.resumeDocx).toMatchObject({
+      filename: 'michaux-kelley-resume.docx',
+      mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    });
+  });
+
+  it('still uploads the PDF beside it', async () => {
+    await fillSeed(payload, withWordFile);
+
+    const settings = await payload.findGlobal({ depth: 1, slug: 'site-settings' });
+    expect(settings.resume).toMatchObject({ filename: 'michaux-kelley-resume.pdf' });
+  });
+
+  it('counts the files it uploaded: both Resume files and the picture', async () => {
+    const report = await fillSeed(payload, withWordFile);
+
+    expect(report.uploads).toBe(3);
+  });
+
+  /**
+   * Fill-only reaches the Resume as well. Settings saved before the Word
+   * slot existed — the live site's — keep what they have: the owner uploads
+   * a Word file in the admin, and the Seed never adds one on their behalf.
+   */
+  it('adds no Word file to settings that already exist', async () => {
+    await fillSeed(payload, seed);
+
+    await fillSeed(payload, withWordFile);
+
+    await expect(payload.findGlobal({ depth: 0, slug: 'site-settings' })).resolves.toMatchObject({
+      resumeDocx: null,
+    });
+  });
+
+  it('uploads nothing for settings that already exist', async () => {
+    await fillSeed(payload, seed);
+
+    await fillSeed(payload, withWordFile);
+
+    await expect(payload.count({ collection: 'resume-files' })).resolves.toMatchObject({
+      totalDocs: 1,
+    });
+  });
+
+  it('uploads each Resume file once, however often it runs', async () => {
+    await fillSeed(payload, withWordFile);
+    await fillSeed(payload, withWordFile);
+
+    await expect(payload.count({ collection: 'resume-files' })).resolves.toMatchObject({
+      totalDocs: 2,
     });
   });
 });
@@ -1065,8 +1164,14 @@ describe('fillSeed on posts', () => {
 });
 
 describe('the Resume uploads collection', () => {
-  /** The address the Resume is served at promises a PDF. */
-  it('refuses an upload that is not a PDF', async () => {
+  it('accepts a Word file', async () => {
+    await expect(uploadWordFile(payload, 'resume.docx')).resolves.toMatchObject({
+      filename: 'resume.docx',
+    });
+  });
+
+  /** The two addresses the Resume is served at promise a PDF and a Word file. */
+  it('refuses an upload that is neither a PDF nor a Word file', async () => {
     await expect(
       payload.create({
         collection: 'resume-files',

@@ -19,8 +19,11 @@ export const siteConfig: SiteConfig = {
 };
 
 /**
- * The Resume's permanent address. The file behind it is whatever the owner
- * last uploaded in Site settings; the address itself never changes, so links
- * to it from elsewhere keep working.
+ * The Resume's permanent address as a PDF. The file behind it is whatever the
+ * owner last uploaded in Site settings; the address itself never changes, so
+ * links to it from elsewhere keep working.
  */
 export const RESUME_PATH = '/michaux-kelley-resume.pdf';
+
+/** The same Resume as a Word file, at a permanent address of its own. */
+export const RESUME_DOCX_PATH = '/michaux-kelley-resume.docx';

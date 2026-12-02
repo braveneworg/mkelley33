@@ -30,6 +30,7 @@ const published = {
   name: 'Owner Name',
   repoUrl: 'https://example.com/repo',
   resume: { filename: 'resume.pdf', url: '/api/resume-files/file/resume.pdf' },
+  resumeDocx: { filename: 'resume.docx', url: '/api/resume-files/file/resume.docx' },
   socials: {
     bluesky: 'https://example.com/bluesky',
     github: 'https://example.com/github',
@@ -56,6 +57,7 @@ describe('getSiteSettings', () => {
       headerMenu: [],
       name: 'Owner Name',
       repoUrl: 'https://example.com/repo',
+      resumeDocxUrl: '/api/resume-files/file/resume.docx',
       resumeUrl: '/api/resume-files/file/resume.pdf',
       socials: {
         bluesky: 'https://example.com/bluesky',
@@ -103,6 +105,20 @@ describe('getSiteSettings', () => {
       const { getSiteSettings } = await importFresh();
 
       await expect(getSiteSettings()).resolves.toMatchObject({ resumeUrl: null });
+    }
+  );
+
+  /** The Word file is a slot of its own: empty, or gone, without the PDF being either. */
+  it.each([undefined, null, 'an-unpopulated-id', { filename: 'resume.docx', url: null }])(
+    'reports a missing Word file (%s) as null',
+    async (resumeDocx) => {
+      findPublished.mockResolvedValue({ ...published, resumeDocx });
+      const { getSiteSettings } = await importFresh();
+
+      await expect(getSiteSettings()).resolves.toMatchObject({
+        resumeDocxUrl: null,
+        resumeUrl: '/api/resume-files/file/resume.pdf',
+      });
     }
   );
 
