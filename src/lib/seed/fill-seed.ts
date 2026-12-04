@@ -4,12 +4,14 @@
 
 /**
  * Writes the Seed into a database, fill-only: what is missing is created,
- * and what exists is left exactly as it is. There is no update path and no
- * reset.
+ * and what exists is left exactly as it is. The fill has no update path and
+ * there is no reset.
  *
  * That is what makes the Seed safe to run against the live site before every
  * deploy that needs new records (docs/adr/0001): the owner edits in the
- * admin, and running the Seed again can never put the old text back.
+ * admin, and running the Seed again can never put the old text back. Putting
+ * the Seed's copy over one Page that exists is a command of its own, asked
+ * for by name (`replace-page.ts`).
  *
  * "Missing" reaches one level into Site settings. A menu is a field added
  * after the live record was first saved, so a record can exist and never

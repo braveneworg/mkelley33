@@ -54,7 +54,7 @@
                     "format": 0,
                     "mode": "normal",
                     "style": "",
-                    "text": "Senior full-stack software engineer with 10+ years building production React, Redux, Next.js, and TypeScript applications for enterprise healthcare, security, retail, and marketplace platforms. Specializes in performant, accessible (WCAG 2.1 AA) UI at scale, Node.js service design, AWS cloud architecture, and disciplined testing practices that routinely exceed 90% coverage. Actively integrates AI-assisted development workflows — GitHub Copilot, Claude Code, MCP servers, prompt and context engineering — to accelerate delivery, raise code quality, and mentor engineering teams.",
+                    "text": "Senior full-stack software engineer, forward deployed, with 10+ years building production React, Redux, Redux Toolkit, Zustand, Next.js, and TypeScript applications for enterprise healthcare, security, and marketplace platforms. Specializes in performant, accessible (WCAG 2.1 AA) UI at scale, Node.js service design, AWS cloud architecture (EC2, S3, CloudFront, Lambda), and disciplined testing practices that routinely exceed 90% coverage. Actively integrates AI-assisted development workflows (Devin, GitHub Copilot, Claude Code, MCP servers, prompt and context engineering) to accelerate delivery, raise code quality, and mentor engineering teams. Targeting Forward Deployed, Senior, Lead, or Principal engineering roles with a full-stack or front-end focus.",
                     "type": "text",
                     "version": 1
                   }
@@ -90,7 +90,7 @@
                         "format": 0,
                         "mode": "normal",
                         "style": "",
-                        "text": "TypeScript, JavaScript (ES2022+), HTML5, CSS3, Python, Bash",
+                        "text": "TypeScript, JavaScript (ES2020+), HTML5, CSS3, Python, Bash",
                         "type": "text",
                         "version": 1
                       }
@@ -124,7 +124,7 @@
                         "format": 0,
                         "mode": "normal",
                         "style": "",
-                        "text": "React 19, Next.js (App Router, Server Actions), Tailwind CSS, shadcn/ui, Material UI, Redux Toolkit, Zustand, React Hook Form, Zod, Framer Motion, responsive design, accessibility (WCAG 2.1 AA)",
+                        "text": "React 19 (React.js), Next.js (App Router, Server Actions), Tailwind CSS, shadcn/ui, Material UI (MUI), Vite, CSS Grid, CSS Flexbox, Redux, Redux Toolkit, Zustand, React Hook Form, Zod, Framer Motion, Formik, Yup, responsive design, single-page applications (SPA), web accessibility (WCAG 2.1 AA)",
                         "type": "text",
                         "version": 1
                       }
@@ -158,7 +158,7 @@
                         "format": 0,
                         "mode": "normal",
                         "style": "",
-                        "text": "Node.js, Next.js API routes, Server Actions, Express, Django, Auth.js v5, RESTful API design, OpenAPI/Swagger, Stripe & Stripe Connect, Prisma ORM, MongoDB Atlas",
+                        "text": "Node.js, Express.js, Next.js API routes, Server Actions, Django, Auth.js v5, REST APIs (RESTful API design), OpenAPI/Swagger, microservices, Stripe and Stripe Connect, Prisma ORM, MongoDB Atlas",
                         "type": "text",
                         "version": 1
                       }
@@ -192,7 +192,7 @@
                         "format": 0,
                         "mode": "normal",
                         "style": "",
-                        "text": "AWS EC2, S3, CloudFront, Lambda, API Gateway, Route 53, SES, SAM; Docker; Vercel; CI/CD with GitHub Actions and Husky hooks",
+                        "text": "Amazon Web Services (AWS): EC2, S3, CloudFront CDN, Lambda, API Gateway, Route 53, SES, SAM; Docker; Vercel; Gatsby Cloud; CI/CD (continuous integration and continuous delivery) with GitHub Actions and Husky hooks",
                         "type": "text",
                         "version": 1
                       }
@@ -226,7 +226,7 @@
                         "format": 0,
                         "mode": "normal",
                         "style": "",
-                        "text": "Vitest, Jest, React Testing Library, Playwright, Cypress, Storybook; integration and E2E test design; coverage and performance profiling",
+                        "text": "Vitest, Jest, React Testing Library, Playwright, Cypress, Storybook; unit, integration, and end-to-end (E2E) test design; coverage and performance profiling",
                         "type": "text",
                         "version": 1
                       }
@@ -260,7 +260,7 @@
                         "format": 0,
                         "mode": "normal",
                         "style": "",
-                        "text": "Claude Code, GitHub Copilot, Windsurf/Cascade, custom skills (superpowers, mattpocock), MCP servers (Context7, SequentialThinking, Figma, Markitdown, Memory, chrome-devtools), prompt and context engineering, Spec-kit",
+                        "text": "Claude Code, Devin (formerly Windsurf/Cascade), GitHub Copilot, Microsoft Copilot, Skills (custom, potato, caveman, and mattpocock/skills), Model Context Protocol (MCP) servers (Context7, SequentialThinking, Figma, Markitdown, Memory, chrome-devtools), prompt and context engineering, Spec-kit",
                         "type": "text",
                         "version": 1
                       }
@@ -282,6 +282,40 @@
               }
             },
             "label": "AI-assisted development"
+          },
+          {
+            "items": {
+              "root": {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "detail": 0,
+                        "format": 0,
+                        "mode": "normal",
+                        "style": "",
+                        "text": "Git, GitHub, GitLab, GitHub Actions, VS Code, Claude Code, Devin, Windsurf, Figma, Agile, Scrum, Kanban, code review, mentorship, technical writing, Lighthouse performance auditing",
+                        "type": "text",
+                        "version": 1
+                      }
+                    ],
+                    "direction": "ltr",
+                    "format": "",
+                    "indent": 0,
+                    "textFormat": 0,
+                    "textStyle": "",
+                    "type": "paragraph",
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr",
+                "format": "",
+                "indent": 0,
+                "type": "root",
+                "version": 1
+              }
+            },
+            "label": "Tools & practices"
           }
         ],
         "heading": "Technical skills"
@@ -301,7 +335,38 @@
                           "format": 0,
                           "mode": "normal",
                           "style": "",
-                          "text": "Deliver responsive single-page applications and shared UI libraries in React 19, Zustand, Node.js 24, and Next.js supporting premium payments, claims retrieval, and claims historical data across multiple healthcare lines of business.",
+                          "text": "Led a team to deliver a fully accessible rewards program application that guides customers to completion, with streaming video and downloadable PDFs in both Spanish and English; partnered with the analytics team to capture application usage and integrated monitoring and logging throughout.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "textFormat": 0,
+                      "textStyle": "",
+                      "type": "paragraph",
+                      "version": 1
+                    }
+                  ],
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "type": "root",
+                  "version": 1
+                }
+              },
+              {
+                "root": {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Deliver responsive single-page applications (SPAs) and shared UI libraries in React 19, Zustand, Node.js 24, and Next.js supporting premium payments, claims retrieval, and claims historical data across multiple healthcare lines of business.",
                           "type": "text",
                           "version": 1
                         }
@@ -487,7 +552,7 @@
                           "format": 0,
                           "mode": "normal",
                           "style": "",
-                          "text": "Presented GitHub Copilot, prompt and context engineering, and MCP servers to hundreds of developers and leadership; authored knowledge-base articles on technical debt and AI-assisted engineering patterns.",
+                          "text": "Presented GitHub Copilot, prompt and context engineering, and MCP servers to hundreds of developers and leadership; authored Confluence knowledge-base articles on technical debt and AI-assisted engineering patterns.",
                           "type": "text",
                           "version": 1
                         }
@@ -571,7 +636,7 @@
                 }
               }
             ],
-            "end": "present",
+            "end": "Present",
             "location": "Remote",
             "org": {
               "root": {
@@ -605,7 +670,7 @@
               }
             },
             "role": "Senior Application Development Engineer (Contract)",
-            "start": "2025"
+            "start": "07/2025"
           },
           {
             "bullets": [
@@ -619,7 +684,39 @@
                           "format": 0,
                           "mode": "normal",
                           "style": "",
-                          "text": "Architect and build an MPL 2.0 open-source music marketplace platform (github.com/braveneworg/boudreaux, fakefourrecords.com) for an independent record label, supporting streaming music and video, downloads, purchases, and paid subscription tiers.",
+                          "text": "Founder of Brave New Org, LLC, a business created to develop professional websites and applications for local small and medium-sized businesses (",
+                          "type": "text",
+                          "version": 1
+                        },
+                        {
+                          "children": [
+                            {
+                              "detail": 0,
+                              "format": 0,
+                              "mode": "normal",
+                              "style": "",
+                              "text": "https://braveneworg.com",
+                              "type": "text",
+                              "version": 1
+                            }
+                          ],
+                          "direction": "ltr",
+                          "fields": {
+                            "linkType": "custom",
+                            "newTab": false,
+                            "url": "https://braveneworg.com"
+                          },
+                          "format": "",
+                          "indent": 0,
+                          "type": "link",
+                          "version": 3
+                        },
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": ").",
                           "type": "text",
                           "version": 1
                         }
@@ -650,7 +747,71 @@
                           "format": 0,
                           "mode": "normal",
                           "style": "",
-                          "text": "Stack: Next.js App Router, React 19, TypeScript, Tailwind CSS, Prisma ORM, MongoDB Atlas, Auth.js v5, Stripe Connect (marketplace payouts), and AWS SES transactional email.",
+                          "text": "Architect and build an MPL 2.0 open-source music marketplace platform (",
+                          "type": "text",
+                          "version": 1
+                        },
+                        {
+                          "children": [
+                            {
+                              "detail": 0,
+                              "format": 0,
+                              "mode": "normal",
+                              "style": "",
+                              "text": "github.com/braveneworg/boudreaux",
+                              "type": "text",
+                              "version": 1
+                            }
+                          ],
+                          "direction": "ltr",
+                          "fields": {
+                            "linkType": "custom",
+                            "newTab": false,
+                            "url": "https://github.com/braveneworg/boudreaux"
+                          },
+                          "format": "",
+                          "indent": 0,
+                          "type": "link",
+                          "version": 3
+                        },
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": ", ",
+                          "type": "text",
+                          "version": 1
+                        },
+                        {
+                          "children": [
+                            {
+                              "detail": 0,
+                              "format": 0,
+                              "mode": "normal",
+                              "style": "",
+                              "text": "fakefourrecords.com",
+                              "type": "text",
+                              "version": 1
+                            }
+                          ],
+                          "direction": "ltr",
+                          "fields": {
+                            "linkType": "custom",
+                            "newTab": false,
+                            "url": "https://fakefourrecords.com"
+                          },
+                          "format": "",
+                          "indent": 0,
+                          "type": "link",
+                          "version": 3
+                        },
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": ") for an independent record label, supporting streaming music and video, downloads, purchases, and paid subscription tiers.",
                           "type": "text",
                           "version": 1
                         }
@@ -681,7 +842,7 @@
                           "format": 0,
                           "mode": "normal",
                           "style": "",
-                          "text": "Infrastructure: Dockerized Next.js on AWS EC2, with S3 and signed CloudFront URLs for audio delivery, Route 53 DNS, and AWS Lambda (SAM-deployed) handling Stripe webhook processing with idempotency and raw-body signature verification.",
+                          "text": "Stack: Next.js App Router, React 19, Context API, TypeScript, Tailwind CSS, Prisma ORM, MongoDB Atlas, Auth.js v5, Stripe Connect (marketplace payouts), and AWS SES transactional email.",
                           "type": "text",
                           "version": 1
                         }
@@ -712,7 +873,7 @@
                           "format": 0,
                           "mode": "normal",
                           "style": "",
-                          "text": "Built a custom React audio player from scratch — transport controls, seekbar, playlist drawer, shuffle/repeat, keyboard shortcuts, Media Session API.",
+                          "text": "Infrastructure: Dockerized Next.js deployed on AWS EC2 (Ubuntu), with S3 and signed CloudFront URLs for audio delivery, Route 53 DNS, and AWS Lambda (SAM-deployed) handling Stripe webhook processing with idempotency and raw-body signature verification.",
                           "type": "text",
                           "version": 1
                         }
@@ -743,7 +904,7 @@
                           "format": 0,
                           "mode": "normal",
                           "style": "",
-                          "text": "Authored 6,000+ Vitest unit tests at 90%+ coverage across all metrics, executing in under 12 seconds; added Playwright end-to-end suites for critical purchase and playback flows.",
+                          "text": "Built a custom React audio player from scratch (transport controls, seekbar, playlist drawer, shuffle/repeat, keyboard shortcuts, Media Session API) modeled on Spotify, SoundCloud, and Bandcamp UX patterns.",
                           "type": "text",
                           "version": 1
                         }
@@ -774,7 +935,69 @@
                           "format": 0,
                           "mode": "normal",
                           "style": "",
-                          "text": "Share Zod schemas, TypeScript types, and Server Action contracts across front and back end; React Hook Form and Zod for all form validation.",
+                          "text": "Authored 6,000+ Vitest unit tests at 90%+ coverage across all metrics, executing in under 12 seconds; added Playwright end-to-end suites (~2–3 minutes) for critical purchase and playback flows.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "textFormat": 0,
+                      "textStyle": "",
+                      "type": "paragraph",
+                      "version": 1
+                    }
+                  ],
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "type": "root",
+                  "version": 1
+                }
+              },
+              {
+                "root": {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Share Zod schemas, TypeScript types, and Server Action contracts across front and back end; use React Hook Form and Zod for all form validation.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "textFormat": 0,
+                      "textStyle": "",
+                      "type": "paragraph",
+                      "version": 1
+                    }
+                  ],
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "type": "root",
+                  "version": 1
+                }
+              },
+              {
+                "root": {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Collaborate directly with label artists, a graphic designer, and a business analyst to translate product requirements into shippable features.",
                           "type": "text",
                           "version": 1
                         }
@@ -796,7 +1019,7 @@
                 }
               }
             ],
-            "end": "present",
+            "end": "Present",
             "location": "Remote",
             "org": {
               "root": {
@@ -808,7 +1031,7 @@
                         "format": 0,
                         "mode": "normal",
                         "style": "",
-                        "text": "Boudreaux / Fake Four Records — Brave New Org",
+                        "text": "Fake Four Records / Boudreaux — Brave New Org",
                         "type": "text",
                         "version": 1
                       }
@@ -829,8 +1052,8 @@
                 "version": 1
               }
             },
-            "role": "Founding Engineer (Open-Source)",
-            "start": "2025"
+            "role": "Founding Engineer (Open-Source Side Project)",
+            "start": "01/2025"
           },
           {
             "bullets": [
@@ -844,7 +1067,7 @@
                           "format": 0,
                           "mode": "normal",
                           "style": "",
-                          "text": "Scaffolded and architected the next generation of Limbik's flagship disinformation-mitigation application using Vite, MUI, Zustand, React Hook Form, and Zod.",
+                          "text": "Scaffolded and architected the next generation of Limbik's flagship disinformation-mitigation application using Vite, Minimal UI Kit (MUI), Zustand, React Hook Form, and Zod.",
                           "type": "text",
                           "version": 1
                         }
@@ -875,7 +1098,7 @@
                           "format": 0,
                           "mode": "normal",
                           "style": "",
-                          "text": "Delivered Next.js React components for filtering by demographic attributes and routing results through cognitive AI models to measure messaging resonance.",
+                          "text": "Delivered Next.js React components for filtering by demographic attributes and routing the results through cognitive AI models to measure messaging resonance.",
                           "type": "text",
                           "version": 1
                         }
@@ -906,7 +1129,7 @@
                           "format": 0,
                           "mode": "normal",
                           "style": "",
-                          "text": "Built organization and user settings components in TypeScript with Material UI; collaborated on secure, performant RESTful APIs with backend engineers.",
+                          "text": "Built organization and user settings components in TypeScript with Material UI, Yup, and Formik; collaborated on secure, performant RESTful APIs with backend engineers.",
                           "type": "text",
                           "version": 1
                         }
@@ -928,7 +1151,7 @@
                 }
               }
             ],
-            "end": "2025",
+            "end": "06/2025",
             "location": "Remote",
             "org": {
               "root": {
@@ -962,7 +1185,7 @@
               }
             },
             "role": "Senior React Developer",
-            "start": "2025"
+            "start": "02/2025"
           },
           {
             "bullets": [
@@ -976,7 +1199,7 @@
                           "format": 0,
                           "mode": "normal",
                           "style": "",
-                          "text": "Developed responsive web applications in React, Redux, TypeScript, and Next.js — dashboards, reports, infographics, and sales tools.",
+                          "text": "Developed responsive web applications in React, Redux, TypeScript, and Next.js using complex state management, including dashboards, reports, infographics, and sales tools using HTML5, CSS Grid, and Flexbox.",
                           "type": "text",
                           "version": 1
                         }
@@ -1007,7 +1230,7 @@
                           "format": 0,
                           "mode": "normal",
                           "style": "",
-                          "text": "Designed and consumed RESTful APIs with backend engineers; secured PII with Web Crypto APIs; maintained an internal custom React component library.",
+                          "text": "Designed and consumed RESTful APIs in collaboration with backend engineers; secured PII with Web Crypto APIs; maintained an internal custom React component library.",
                           "type": "text",
                           "version": 1
                         }
@@ -1038,7 +1261,7 @@
                           "format": 0,
                           "mode": "normal",
                           "style": "",
-                          "text": "Managed application state with Redux Toolkit and Redux Persist; authored WCAG-compliant accessible components.",
+                          "text": "Managed application state with Redux, Redux Toolkit, and Redux Persist; authored WCAG-compliant accessible components.",
                           "type": "text",
                           "version": 1
                         }
@@ -1091,8 +1314,8 @@
                 }
               }
             ],
-            "end": "2024",
-            "location": "Remote",
+            "end": "12/2024",
+            "location": "Lincoln, NE (Remote)",
             "org": {
               "root": {
                 "children": [
@@ -1125,7 +1348,7 @@
               }
             },
             "role": "Senior React Developer (Contract)",
-            "start": "2023"
+            "start": "10/2023"
           },
           {
             "bullets": [
@@ -1139,7 +1362,7 @@
                           "format": 0,
                           "mode": "normal",
                           "style": "",
-                          "text": "Built a responsive self-checkout system in React, Redux, MobX, and TypeScript targeting both mobile web and Electron, with custom MUI-based components designed in Figma.",
+                          "text": "Built a responsive self-checkout system in React, Redux, MobX, and TypeScript targeting both mobile web and Electron, collaborating with designers in Figma to produce custom MUI-based components.",
                           "type": "text",
                           "version": 1
                         }
@@ -1170,7 +1393,7 @@
                           "format": 0,
                           "mode": "normal",
                           "style": "",
-                          "text": "Owned state and workflow orchestration with Redux Toolkit and Context API; tuned performance with React DevTools.",
+                          "text": "Owned state and workflow orchestration with Redux, Redux Toolkit and Context API; tuned performance using React DevTools and the Redux extension.",
                           "type": "text",
                           "version": 1
                         }
@@ -1232,7 +1455,7 @@
                           "format": 0,
                           "mode": "normal",
                           "style": "",
-                          "text": "Wrote unit, integration, and E2E tests with Jest, React Testing Library, and Cypress.",
+                          "text": "Wrote unit, integration, and E2E tests with Jest, React Testing Library, and Cypress to ensure maintainability and reliability.",
                           "type": "text",
                           "version": 1
                         }
@@ -1254,8 +1477,8 @@
                 }
               }
             ],
-            "end": "2023",
-            "location": "Remote",
+            "end": "07/2023",
+            "location": "Atlanta, GA (Remote)",
             "org": {
               "root": {
                 "children": [
@@ -1288,7 +1511,7 @@
               }
             },
             "role": "React Developer",
-            "start": "2020"
+            "start": "09/2020"
           },
           {
             "bullets": [
@@ -1302,7 +1525,7 @@
                           "format": 0,
                           "mode": "normal",
                           "style": "",
-                          "text": "Integrated React components into the Ruby on Rails application that gated every Cisco software release for vulnerability and licensing compliance.",
+                          "text": "Integrated React components into a Ruby on Rails application that gated every Cisco software release for vulnerability and licensing compliance.",
                           "type": "text",
                           "version": 1
                         }
@@ -1333,7 +1556,7 @@
                           "format": 0,
                           "mode": "normal",
                           "style": "",
-                          "text": "Rebuilt UI, reports, and forms with designers and backend engineers; improved page load performance using Lighthouse and React DevTools.",
+                          "text": "Partnered with designers and backend engineers to rebuild UI, reports, and forms in HTML5, CSS, and ES6; improved page load performance using Lighthouse and React DevTools.",
                           "type": "text",
                           "version": 1
                         }
@@ -1355,8 +1578,8 @@
                 }
               }
             ],
-            "end": "2020",
-            "location": "RTP, NC",
+            "end": "03/2020",
+            "location": "Research Triangle Park (RTP), NC (Hybrid)",
             "org": {
               "root": {
                 "children": [
@@ -1389,7 +1612,7 @@
               }
             },
             "role": "Senior React Engineer (Contract)",
-            "start": "2019"
+            "start": "03/2019"
           },
           {
             "bullets": [
@@ -1403,7 +1626,7 @@
                           "format": 0,
                           "mode": "normal",
                           "style": "",
-                          "text": "Shipped features and bug fixes for the flagship transportation management system in React and ES6; supported clients and backend teams on cross-application issues.",
+                          "text": "Shipped features and bug fixes for the flagship transportation management system using React and ES6; supported clients and backend teams on cross-application issues.",
                           "type": "text",
                           "version": 1
                         }
@@ -1425,7 +1648,7 @@
                 }
               }
             ],
-            "end": "2019",
+            "end": "01/2019",
             "location": "Cary, NC",
             "org": {
               "root": {
@@ -1459,7 +1682,121 @@
               }
             },
             "role": "Senior Software Engineer",
-            "start": "2018"
+            "start": "09/2018"
+          },
+          {
+            "bullets": [],
+            "end": "05/2018",
+            "location": null,
+            "org": {
+              "root": {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "detail": 0,
+                        "format": 0,
+                        "mode": "normal",
+                        "style": "",
+                        "text": "MetaMetrics",
+                        "type": "text",
+                        "version": 1
+                      }
+                    ],
+                    "direction": "ltr",
+                    "format": "",
+                    "indent": 0,
+                    "textFormat": 0,
+                    "textStyle": "",
+                    "type": "paragraph",
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr",
+                "format": "",
+                "indent": 0,
+                "type": "root",
+                "version": 1
+              }
+            },
+            "role": "Senior React Developer",
+            "start": "10/2017"
+          },
+          {
+            "bullets": [],
+            "end": "10/2017",
+            "location": null,
+            "org": {
+              "root": {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "detail": 0,
+                        "format": 0,
+                        "mode": "normal",
+                        "style": "",
+                        "text": "Distil Networks (now Imperva)",
+                        "type": "text",
+                        "version": 1
+                      }
+                    ],
+                    "direction": "ltr",
+                    "format": "",
+                    "indent": 0,
+                    "textFormat": 0,
+                    "textStyle": "",
+                    "type": "paragraph",
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr",
+                "format": "",
+                "indent": 0,
+                "type": "root",
+                "version": 1
+              }
+            },
+            "role": "Senior Front-End Engineer",
+            "start": "06/2016"
+          },
+          {
+            "bullets": [],
+            "end": "04/2016",
+            "location": null,
+            "org": {
+              "root": {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "detail": 0,
+                        "format": 0,
+                        "mode": "normal",
+                        "style": "",
+                        "text": "Pointsource LLC",
+                        "type": "text",
+                        "version": 1
+                      }
+                    ],
+                    "direction": "ltr",
+                    "format": "",
+                    "indent": 0,
+                    "textFormat": 0,
+                    "textStyle": "",
+                    "type": "paragraph",
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr",
+                "format": "",
+                "indent": 0,
+                "type": "root",
+                "version": 1
+              }
+            },
+            "role": "Senior Software Engineer",
+            "start": "07/2015"
           },
           {
             "bullets": [
@@ -1473,7 +1810,7 @@
                           "format": 0,
                           "mode": "normal",
                           "style": "",
-                          "text": "Senior React Developer at MetaMetrics; Senior Front-End Engineer at Distil Networks (now Imperva); Senior Software Engineer at PointSource; Senior Front-End Developer at BCBSNC. Delivered React, Vue, AngularJS, Backbone.js, and Django applications; authored design systems and style guides.",
+                          "text": "Across these 2014–2018 roles: delivered React, Vue, AngularJS, Backbone.js, and Django applications; authored design systems and style guides; integrated with RESTful and hybrid mobile platforms. Details available on request.",
                           "type": "text",
                           "version": 1
                         }
@@ -1495,8 +1832,8 @@
                 }
               }
             ],
-            "end": "2018",
-            "location": "NC",
+            "end": "06/2015",
+            "location": null,
             "org": {
               "root": {
                 "children": [
@@ -1507,7 +1844,7 @@
                         "format": 0,
                         "mode": "normal",
                         "style": "",
-                        "text": "MetaMetrics · Distil Networks · PointSource · BCBSNC",
+                        "text": "Blue Cross and Blue Shield of North Carolina (BCBSNC) via Tapfin-Manpower",
                         "type": "text",
                         "version": 1
                       }
@@ -1528,8 +1865,8 @@
                 "version": 1
               }
             },
-            "role": "Earlier experience",
-            "start": "2014"
+            "role": "Senior Front-End Developer",
+            "start": "04/2014"
           }
         ],
         "heading": "Professional experience"
@@ -1549,7 +1886,7 @@
                         "format": 0,
                         "mode": "normal",
                         "style": "",
-                        "text": "East Carolina University, Greenville, NC — 2010",
+                        "text": "East Carolina University, Greenville, NC — 05/2010",
                         "type": "text",
                         "version": 1
                       }
@@ -1580,7 +1917,7 @@
                         "format": 0,
                         "mode": "normal",
                         "style": "",
-                        "text": "Master's-level coursework in Software Engineering",
+                        "text": "Master's-Level Coursework in Software Engineering",
                         "type": "text",
                         "version": 1
                       }
@@ -1613,7 +1950,7 @@
                         "format": 0,
                         "mode": "normal",
                         "style": "",
-                        "text": "University of North Carolina Greensboro — 2005",
+                        "text": "University of North Carolina at Greensboro, Greensboro, NC — 05/2005",
                         "type": "text",
                         "version": 1
                       }
@@ -1644,7 +1981,7 @@
                         "format": 0,
                         "mode": "normal",
                         "style": "",
-                        "text": "B.A. in Spanish, minor in Business",
+                        "text": "Bachelor of Arts (BA) in Spanish, Minor in Business",
                         "type": "text",
                         "version": 1
                       }
@@ -1670,7 +2007,7 @@
       },
       {
         "blockType": "cvEntries",
-        "heading": "Open source & writing",
+        "heading": "Projects and publications",
         "items": [
           {
             "detail": null,
@@ -1684,9 +2021,146 @@
                         "format": 0,
                         "mode": "normal",
                         "style": "",
-                        "text": "Boudreaux / Fake Four Records — founding engineer, MPL 2.0 open-source music marketplace (github.com/braveneworg/boudreaux).",
+                        "text": "Brave New Org — Founder and Principal Engineer, MPL 2.0 open-source website marketing site: ",
                         "type": "text",
                         "version": 1
+                      },
+                      {
+                        "children": [
+                          {
+                            "detail": 0,
+                            "format": 0,
+                            "mode": "normal",
+                            "style": "",
+                            "text": "github.com/braveneworg/braveneworg.com",
+                            "type": "text",
+                            "version": 1
+                          }
+                        ],
+                        "direction": "ltr",
+                        "fields": {
+                          "linkType": "custom",
+                          "newTab": false,
+                          "url": "https://github.com/braveneworg/braveneworg.com"
+                        },
+                        "format": "",
+                        "indent": 0,
+                        "type": "link",
+                        "version": 3
+                      }
+                    ],
+                    "direction": "ltr",
+                    "format": "",
+                    "indent": 0,
+                    "textFormat": 0,
+                    "textStyle": "",
+                    "type": "paragraph",
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr",
+                "format": "",
+                "indent": 0,
+                "type": "root",
+                "version": 1
+              }
+            }
+          },
+          {
+            "detail": null,
+            "title": {
+              "root": {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "detail": 0,
+                        "format": 0,
+                        "mode": "normal",
+                        "style": "",
+                        "text": "Fake Four Records — Founding engineer, MPL 2.0 open-source music marketplace: ",
+                        "type": "text",
+                        "version": 1
+                      },
+                      {
+                        "children": [
+                          {
+                            "detail": 0,
+                            "format": 0,
+                            "mode": "normal",
+                            "style": "",
+                            "text": "github.com/braveneworg/boudreaux",
+                            "type": "text",
+                            "version": 1
+                          }
+                        ],
+                        "direction": "ltr",
+                        "fields": {
+                          "linkType": "custom",
+                          "newTab": false,
+                          "url": "https://github.com/braveneworg/boudreaux"
+                        },
+                        "format": "",
+                        "indent": 0,
+                        "type": "link",
+                        "version": 3
+                      }
+                    ],
+                    "direction": "ltr",
+                    "format": "",
+                    "indent": 0,
+                    "textFormat": 0,
+                    "textStyle": "",
+                    "type": "paragraph",
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr",
+                "format": "",
+                "indent": 0,
+                "type": "root",
+                "version": 1
+              }
+            }
+          },
+          {
+            "detail": null,
+            "title": {
+              "root": {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "detail": 0,
+                        "format": 0,
+                        "mode": "normal",
+                        "style": "",
+                        "text": "Vulns Scanner — Creator of passive vulnerability scanner, MPL 2.0 open-source: ",
+                        "type": "text",
+                        "version": 1
+                      },
+                      {
+                        "children": [
+                          {
+                            "detail": 0,
+                            "format": 0,
+                            "mode": "normal",
+                            "style": "",
+                            "text": "github.com/braveneworg/vulns-scanner",
+                            "type": "text",
+                            "version": 1
+                          }
+                        ],
+                        "direction": "ltr",
+                        "fields": {
+                          "linkType": "custom",
+                          "newTab": false,
+                          "url": "https://github.com/braveneworg/vulns-scanner"
+                        },
+                        "format": "",
+                        "indent": 0,
+                        "type": "link",
+                        "version": 3
                       }
                     ],
                     "direction": "ltr",
@@ -1752,7 +2226,42 @@
                         "format": 0,
                         "mode": "normal",
                         "style": "",
-                        "text": "Technical writing at mkelley33.com — Next.js, tsx REPL, reCAPTCHA with Formik.",
+                        "text": "Technical writing at ",
+                        "type": "text",
+                        "version": 1
+                      },
+                      {
+                        "children": [
+                          {
+                            "detail": 0,
+                            "format": 0,
+                            "mode": "normal",
+                            "style": "",
+                            "text": "mkelley33.com",
+                            "type": "text",
+                            "version": 1
+                          }
+                        ],
+                        "direction": "ltr",
+                        "fields": {
+                          "doc": {
+                            "relationTo": "pages",
+                            "value": "blog"
+                          },
+                          "linkType": "internal",
+                          "newTab": false
+                        },
+                        "format": "",
+                        "indent": 0,
+                        "type": "link",
+                        "version": 3
+                      },
+                      {
+                        "detail": 0,
+                        "format": 0,
+                        "mode": "normal",
+                        "style": "",
+                        "text": ", including “How to create a Next.js blog using MDX,” “Exploring ES2022 models with the tsx REPL,” and “Google reCAPTCHA v2 with Formik and Node.js.”",
                         "type": "text",
                         "version": 1
                       }
@@ -1778,7 +2287,7 @@
       }
     ],
     "command": "cat ./cv.md",
-    "intro": "Wake Forest, NC · me@mkelley33.com · mkelley33.com · linkedin.com/in/mkelley33 · github.com/mkelley33",
+    "intro": "Wake Forest, NC · me@mkelley33.com · mkelley33.com · braveneworg.com · linkedin.com/in/mkelley33 · github.com/mkelley33",
     "meta": {
       "description": "CV of Michaux Kelley — senior full-stack engineer: React, Next.js, TypeScript, Node.js, AWS, and AI-assisted development.",
       "title": "cv"

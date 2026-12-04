@@ -53,7 +53,10 @@ binding. Everything below it applies only once the thing it names exists.
   and the rich-text rules in `seed-text.ts`. Filling a database from it,
   fill-only: `fill-seed.ts`, `fill-pages.ts`, `fill-posts.ts`, with
   `inspect-seed.ts` reporting what a fill would do without writing
-  (`pnpm seed:check`). Capture, the other way (`pnpm capture`):
+  (`pnpm seed:check`). Putting the Seed's copy over one Page that exists,
+  asked for by name: `replace-page.ts` (`pnpm seed:replace`) — the only
+  path that changes a record that exists. Capture, the other way
+  (`pnpm capture`):
   `capture-seed.ts` reads what a database publishes, `capture-pages.ts`
   maps a stored Page back, `capture-files.ts` names the files,
   `read-upload.ts` fetches an upload's bytes, and `write-seed.ts` with

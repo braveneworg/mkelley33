@@ -315,6 +315,61 @@ alone.
 Only the owner can do any of this. It needs the production database and blob
 storage credentials, which no agent may read.
 
+## Replacing one Page from the Seed
+
+The fill never changes a Page that exists. So a Page rewritten in
+`seed/pages.json` — the CV brought up to a new Resume, say — reaches an
+empty database and not the live site. `pnpm seed:replace <address>` is the
+one command that carries it over: it puts the Seed's copy of that Page over
+the Page the database holds, and publishes it.
+
+```bash
+pnpm seed:replace cv --check   # reads only
+pnpm seed:replace cv
+```
+
+It takes one Page, by its address. Run it from the branch whose Seed holds
+the new text, with the production values in the environment, as for the
+fill. `--check` reads the database, writes nothing, and says either
+
+```text
+seed:replace check — nothing was written
+  would replace: page cv, uploading 0 picture(s)
+```
+
+or `would refuse:` with the reason. The replacement itself ends with
+`seed:replace done — replaced: page cv, uploaded 0 picture(s)`.
+
+What it leaves alone:
+
+- The Page keeps its id, so every menu and link that points at it still
+  does.
+- What it replaced stays in the Page's version history. To go back, open
+  the Page in the admin, pick the earlier version under Versions, and
+  restore it.
+- It does not create a Page. One the database lacks is the fill's to
+  create, and the command says so.
+- It does not publish on your behalf. A Page you have unpublished, or one
+  holding changes you have saved and not published, is refused with the
+  reason. Publish or discard them in the admin and run it again.
+- A Page that links to a Page the database lacks is refused before anything
+  is written.
+
+The live site shows the new text within a few minutes, not at once. A
+save in the admin tells the site to rebuild; a command run from a machine
+cannot, so each page waits for its own five-minute refresh.
+
+A Page that shows pictures has them uploaded again with it, so
+`BLOB_READ_WRITE_TOKEN` has to be set, as for the fill, and the command
+warns the same way when it is not. The picture the Page showed before stays
+in the Media library, unused, and can be deleted there.
+
+Replace before the next Capture. A Capture run while the live Page still
+holds the old text writes the old text back into the Seed.
+
+Only the owner can run it. It needs the production credentials, which no
+agent may read.
+
 ## Capture: bringing the Seed up to date
 
 The Seed in `seed/` is what turns an empty database into the working site:
