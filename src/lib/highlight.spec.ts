@@ -97,3 +97,29 @@ describe('highlightCode', () => {
     expect(html).not.toContain('<script>');
   });
 });
+
+describe('highlightCode on a slow machine', () => {
+  const SECOND = 1000;
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  /**
+   * Left to itself the highlighter gives up on a line once it has spent half
+   * a second on it, and shows the rest of the line uncoloured. The first
+   * block a cold server highlights can take that long. Here every look at
+   * the clock is a second after the last, so any limit at all would be met.
+   */
+  it('colours the whole of a line, however long that takes', async () => {
+    let now = 0;
+    vi.spyOn(Date, 'now').mockImplementation(() => {
+      now += SECOND;
+      return now;
+    });
+
+    const html = await highlightCode("const x = 'y';", 'ts');
+
+    expect(rolesIn(html)).toEqual(new Set(['fg', 'keyword', 'punctuation', 'string']));
+  });
+});

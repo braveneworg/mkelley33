@@ -34,6 +34,17 @@ const prepareLines: ShikiTransformer = {
 };
 
 /**
+ * No limit on how long one line may take. The highlighter's own is half a
+ * second, after which it shows the rest of the line uncoloured and says
+ * nothing. The first line a cold process highlights can take longer than
+ * that — it did on the CI runner, where the first test of the spec failed
+ * for it — and a page built then is kept, half coloured, until it is next
+ * rebuilt. The code is the owner's, not a visitor's, so there is no line
+ * to defend against.
+ */
+const NO_TIME_LIMIT = 0;
+
+/**
  * A block of code as highlighted markup, safe to set as HTML: the
  * highlighter escapes the code it is given. A language the site does not
  * offer is shown as plain text. Blank lines at the end are dropped, so the
@@ -43,5 +54,6 @@ export const highlightCode = async (code: string, language: string): Promise<str
   codeToHtml(code.trimEnd(), {
     lang: normalizeLanguage(language),
     theme: CODE_THEME,
+    tokenizeTimeLimit: NO_TIME_LIMIT,
     transformers: [prepareLines],
   });
