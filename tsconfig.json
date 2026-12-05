@@ -35,6 +35,7 @@
     "vitest.setup.ts",
     "types/next-env.d.ts",
     "**/*.ts",
+    "**/*.mts",
     "**/*.tsx",
     ".next/types/**/*.ts",
     ".github/workflows/auth.ts",
