@@ -82,6 +82,27 @@ binding. Everything below it applies only once the thing it names exists.
   in `src/lib/seed/privacy-claims.spec.tsx`: when the code's behaviour
   changes, change the Seed's text with it.
 
+## Code in a post
+
+- A code block in a post is a Block of the post's rich text
+  (`src/collections/blocks/code-block.ts`), shown by `CodeSnippet` in
+  `src/components/blog/`. The languages it can be in, and the name each is
+  shown under, are one list: `src/lib/code-languages.ts`. Adding one means
+  adding it there, running `pnpm generate:types`, and giving it a sample in
+  `src/lib/highlight.spec.ts`, which fails until it has one.
+- The colours are the site's, not a stock theme's. `src/lib/code-theme.ts`
+  maps the grammar's scopes onto a few roles, and each role is a custom
+  property, `--code-<role>`, set for both themes in `globals.css`. Change a
+  colour there; `src/code-palette.spec.ts` refuses one under 4.5:1.
+- The highlighter writes the markup, so the rules for it — the numbers, the
+  margin they sit in — are plain CSS under `.shiki` in `globals.css`:
+  markup the highlighter generates cannot carry utility classes.
+- A block sets its own width, which is why `PostBody` holds each piece of
+  prose to the measure instead of the whole post. The numbers are drawn
+  from `data-line`; they are not text, so they are neither selected nor
+  copied. Nothing here can be judged by a component spec — look at it in a
+  browser, and keep `e2e/code-blocks.spec.ts` true.
+
 ## The admin
 
 - The admin is Payload's, with one screen of this repo's:

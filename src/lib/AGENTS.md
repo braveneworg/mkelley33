@@ -93,8 +93,11 @@ binding. Everything below it applies only once the thing it names exists.
   its routes answer with),
   `https-url.ts` (the one rule for a link the owner types),
   `json-ld.ts`, `rss.ts`, `post-description.ts` (a post's excerpt as the
-  words alone, for the places that take no formatting), `highlight.ts`,
-  `newsletter-tokens.ts`,
+  words alone, for the places that take no formatting),
+  `newsletter-tokens.ts`, the three modules behind a code block in a
+  post — `code-languages.ts` (the languages on offer and their names),
+  `code-theme.ts` (which part of a program takes which colour) and
+  `highlight.ts` (code in, numbered and coloured markup out) —
   `services-content.ts` (the `ServiceContent` type), and
   `db-backup.ts` (pure decisions for `scripts/db-backup.ts` /
   `scripts/db-restore.ts` — the wrappers keep the side effects).

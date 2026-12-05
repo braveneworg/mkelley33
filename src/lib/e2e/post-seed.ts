@@ -17,6 +17,18 @@ export interface SeedE2ePostResult {
   created: boolean;
 }
 
+/**
+ * The post's one code block: four lines, the second far wider than a phone,
+ * so the suite can see the line numbers and that a long line scrolls inside
+ * its block instead of pushing the page sideways.
+ */
+export const E2E_POST_CODE = [
+  'export const greet = (name: string): string => {',
+  '  // A line a good deal longer than a phone is wide, which the block has to scroll.',
+  "  return 'hello ' + name;",
+  '};',
+].join('\n');
+
 const E2E_POST_BODY = {
   root: {
     children: [
@@ -27,6 +39,18 @@ const E2E_POST_BODY = {
         indent: 0,
         type: 'paragraph',
         version: 1,
+      },
+      {
+        fields: {
+          blockName: '',
+          blockType: 'code',
+          code: E2E_POST_CODE,
+          id: 'e2e0c0de0000000000000001',
+          language: 'ts',
+        },
+        format: '',
+        type: 'block',
+        version: 2,
       },
     ],
     direction: null,

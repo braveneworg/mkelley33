@@ -2,20 +2,9 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
 
-import type { Block } from 'payload';
+import { CODE_LANGUAGES, labelForLanguage } from '@/lib/code-languages';
 
-export const CODE_LANGUAGES = [
-  'ts',
-  'tsx',
-  'js',
-  'jsx',
-  'bash',
-  'json',
-  'css',
-  'html',
-  'md',
-  'text',
-] as const;
+import type { Block } from 'payload';
 
 export const CodeBlock: Block = {
   slug: 'code',
@@ -24,7 +13,7 @@ export const CodeBlock: Block = {
       name: 'language',
       type: 'select',
       defaultValue: 'ts',
-      options: CODE_LANGUAGES.map((value) => ({ label: value, value })),
+      options: CODE_LANGUAGES.map((value) => ({ label: labelForLanguage(value), value })),
       required: true,
     },
     { name: 'code', type: 'code', required: true },
