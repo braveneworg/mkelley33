@@ -5,12 +5,13 @@
 import { render, screen } from '@testing-library/react';
 
 import { PostList } from '@/components/blog/post-list';
+import { BOLD, link, paragraph, richText, text } from '@/test/lexical';
 import { makePost } from '@/test/make-post';
 
 describe('PostList', () => {
   it('renders a link, date, read time, and excerpt per post', () => {
     const post = makePost({
-      excerpt: 'How to build a blog.',
+      excerpt: richText(paragraph('How to build a blog.')),
       readTime: 4,
       slug: 'create-a-nextjs-blog',
       title: 'How to create a Next.js blog using MDX',
@@ -24,6 +25,37 @@ describe('PostList', () => {
     expect(screen.getByText('2024-02-06')).toBeInTheDocument();
     expect(screen.getByText('4 min')).toBeInTheDocument();
     expect(screen.getByText('How to build a blog.')).toBeInTheDocument();
+  });
+
+  it('shows what the owner made bold or code in an excerpt as that', () => {
+    const excerpt = richText(paragraph('A ', text('strict', BOLD), ' policy, ', text('nonce', 16)));
+
+    render(<PostList posts={[makePost({ excerpt })]} />);
+
+    expect([screen.getByText('strict').tagName, screen.getByText('nonce').tagName]).toEqual([
+      'STRONG',
+      'CODE',
+    ]);
+  });
+
+  it('follows a link in an excerpt', () => {
+    const excerpt = richText(paragraph('See ', link('https://example.com/csp', 'the docs')));
+
+    render(<PostList posts={[makePost({ excerpt })]} />);
+
+    expect(screen.getByRole('link', { name: /the docs/ })).toHaveAttribute(
+      'href',
+      'https://example.com/csp'
+    );
+  });
+
+  /** The editor leaves an empty paragraph behind when its words are deleted. */
+  it('shows nothing for an excerpt the owner emptied', () => {
+    const { container } = render(
+      <PostList posts={[makePost({ excerpt: richText(paragraph()) })]} />
+    );
+
+    expect(container.querySelector('article p')).not.toBeInTheDocument();
   });
 
   it('renders the empty state when there are no posts', () => {

@@ -2,6 +2,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
 
+import { postDescription } from '@/lib/post-description';
 import { siteConfig } from '@/lib/site-config';
 import type { Post } from '@/payload-types';
 
@@ -23,13 +24,14 @@ export const buildRssXml = (posts: Post[], { description, title }: RssChannel): 
   const items = posts
     .map((post) => {
       const url = `${siteConfig.url}/blog/${post.slug}`;
+      const description = postDescription(post);
       return [
         '    <item>',
         `      <title>${escapeXml(post.title)}</title>`,
         `      <link>${escapeXml(url)}</link>`,
         `      <guid>${escapeXml(url)}</guid>`,
         `      <pubDate>${new Date(post.publishedAt).toUTCString()}</pubDate>`,
-        post.excerpt ? `      <description>${escapeXml(post.excerpt)}</description>` : '',
+        description ? `      <description>${escapeXml(description)}</description>` : '',
         '    </item>',
       ]
         .filter(Boolean)

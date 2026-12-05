@@ -2,7 +2,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
 
-import { expect, test } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
 
 import { E2E_OWNER } from '@/lib/e2e/harness-config';
 
@@ -25,22 +25,44 @@ test('payload admin renders its entry form', async ({ page }) => {
   expect(pageErrors).toEqual([]);
 });
 
-// The sign-in screen is this repo's, not Payload's: it carries the Turnstile
-// challenge inside Payload's form. This is the only test that shows the
-// token leaving the browser in the shape the server reads.
-test('signs the owner in once the security check is passed', async ({ context, page }) => {
+/** Signs in the way the owner does: through the screen, past the security check. */
+const signIn = async (page: Page): Promise<void> => {
   await page.goto('/admin/login');
   await page.getByLabel(/email/i).fill(E2E_OWNER.email);
   await page.getByLabel(/password/i).fill(E2E_OWNER.password);
   // The Turnstile test key solves itself; the button opens when it has.
-  const signIn = page.getByRole('button', { name: 'Login' });
-  await expect(signIn).toBeEnabled({ timeout: 20_000 });
+  const button = page.getByRole('button', { name: 'Login' });
+  await expect(button).toBeEnabled({ timeout: 20_000 });
 
-  await signIn.click();
+  await button.click();
 
   await expect(page).toHaveURL(/\/admin$/, { timeout: 15_000 });
+};
+
+// The sign-in screen is this repo's, not Payload's: it carries the Turnstile
+// challenge inside Payload's form. This is the only test that shows the
+// token leaving the browser in the shape the server reads.
+test('signs the owner in once the security check is passed', async ({ context, page }) => {
+  await signIn(page);
+
   const cookies = await context.cookies();
   expect(cookies.map(({ name }) => name)).toContain('payload-token');
+});
+
+// A post's excerpt has an editor of its own, with fewer buttons than the
+// post's. An editor whose parts the import map lacks renders nothing, so
+// the excerpt has to be in it, with the bold the harness's post gives it.
+test("opens a post's excerpt in its editor", async ({ page }) => {
+  await signIn(page);
+  await page.goto('/admin/collections/posts');
+  await page.getByRole('link', { name: 'E2E Post' }).click();
+
+  const excerpt = page
+    .locator('.rich-text-lexical')
+    .filter({ has: page.getByText('Excerpt', { exact: true }) })
+    .locator('[contenteditable="true"]');
+  await expect(excerpt).toHaveText('A deterministic post for the E2E suite.');
+  await expect(excerpt.locator('strong')).toHaveText('deterministic');
 });
 
 // The right email and the right password, sent the way a script would send

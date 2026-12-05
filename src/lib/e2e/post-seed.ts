@@ -61,6 +61,37 @@ const E2E_POST_BODY = {
   },
 } as Post['body'];
 
+/** Bold, as the editor's text format flag. */
+const BOLD = 1;
+
+/**
+ * What the list of posts shows under the post's title. One word is bold, so
+ * the suite can tell the excerpt's formatting reached the page.
+ */
+const E2E_POST_EXCERPT = {
+  root: {
+    children: [
+      {
+        children: [
+          { format: 0, text: 'A ', type: 'text', version: 1 },
+          { format: BOLD, text: 'deterministic', type: 'text', version: 1 },
+          { format: 0, text: ' post for the E2E suite.', type: 'text', version: 1 },
+        ],
+        direction: null,
+        format: '',
+        indent: 0,
+        type: 'paragraph',
+        version: 1,
+      },
+    ],
+    direction: null,
+    format: '',
+    indent: 0,
+    type: 'root',
+    version: 1,
+  },
+} as NonNullable<Post['excerpt']>;
+
 /** Idempotent: re-running against a warm database never duplicates the post. */
 export const seedE2ePost = async (payload: Payload): Promise<SeedE2ePostResult> => {
   const existing = await payload.find({
@@ -75,7 +106,7 @@ export const seedE2ePost = async (payload: Payload): Promise<SeedE2ePostResult> 
     collection: 'posts',
     data: {
       body: E2E_POST_BODY,
-      excerpt: 'A deterministic post for the E2E suite.',
+      excerpt: E2E_POST_EXCERPT,
       publishedAt: '2026-01-01T00:00:00.000Z',
       slug: E2E_POST_SLUG,
       status: 'published',

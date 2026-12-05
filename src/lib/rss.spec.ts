@@ -3,6 +3,7 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
 
 import { buildRssXml } from '@/lib/rss';
+import { BOLD, paragraph, richText, text } from '@/test/lexical';
 import { makePost } from '@/test/make-post';
 
 const channel = { description: 'Feed & description', title: 'Feed <title>' };
@@ -29,11 +30,26 @@ describe('buildRssXml', () => {
     expect(xml).not.toContain('<item>');
   });
 
+  /** A feed reader shows the description as text, so the excerpt's formatting stays behind. */
+  it('describes an item in the words of its excerpt', () => {
+    const excerpt = richText(paragraph('Tom & ', text('Jerry', BOLD), ' <again>'));
+
+    const xml = buildRssXml([makePost({ excerpt })], channel);
+
+    expect(xml).toContain('<description>Tom &amp; Jerry &lt;again&gt;</description>');
+  });
+
   it('omits the item description element when a post has no excerpt', () => {
     const xml = buildRssXml([makePost({ excerpt: null, slug: 'no-excerpt-post' })], channel);
     const itemXml = xml.slice(xml.indexOf('<item>'), xml.indexOf('</item>'));
     expect(itemXml).toContain('<item>');
     expect(itemXml).not.toContain('<description>');
+  });
+
+  it('omits the item description element when the excerpt has been emptied', () => {
+    const xml = buildRssXml([makePost({ excerpt: richText(paragraph()) })], channel);
+
+    expect(xml.slice(xml.indexOf('<item>'), xml.indexOf('</item>'))).not.toContain('<description>');
   });
 
   it('declares itself via atom:link rel=self', () => {

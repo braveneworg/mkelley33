@@ -14,7 +14,7 @@ import { fillSeed } from '@/lib/seed/fill-seed';
 import { loadSeed, SEED_JSON } from '@/lib/seed/seed-files';
 import { knownSeedFiles, writeSeed } from '@/lib/seed/write-seed';
 import type { Page } from '@/payload-types';
-import { docLink, paragraph, richText } from '@/test/lexical';
+import { docLink, pageLink, paragraph, richText } from '@/test/lexical';
 import { createTestPayload } from '@/test/payload-harness';
 import { uploadWordFile, wordFileBytes } from '@/test/word-file';
 
@@ -623,6 +623,35 @@ describe('captureSeed on posts', () => {
         title: 'Title of first',
       },
     ]);
+  });
+
+  it('names the Page a link in the excerpt points at by its address', async () => {
+    const { id } = await post('first', 'published');
+    await payload.update({
+      collection: 'posts',
+      data: { excerpt: richText(paragraph('See ', pageLink(await idOf('blog'), 'the rest'))) },
+      id,
+    });
+
+    const { content } = await capture();
+
+    expect(content.posts[0]?.excerpt).toEqual(
+      richText(paragraph('See ', docLink('pages', 'blog', 'the rest')))
+    );
+  });
+
+  /** The editor leaves an empty paragraph behind when its words are deleted. */
+  it('carries no excerpt the owner has emptied', async () => {
+    const { id } = await post('first', 'published');
+    await payload.update({
+      collection: 'posts',
+      data: { excerpt: richText(paragraph()) },
+      id,
+    });
+
+    const { content } = await capture();
+
+    expect(content.posts[0]?.excerpt).toBeNull();
   });
 
   /** Unpublished drafts are never captured (`CONTEXT.md`). */

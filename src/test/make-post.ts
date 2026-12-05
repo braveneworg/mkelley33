@@ -3,6 +3,7 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
 
 import type { Post } from '@/payload-types';
+import { paragraph, richText } from '@/test/lexical';
 
 let counter = 0;
 
@@ -29,7 +30,7 @@ export const makePost = (overrides: Partial<Post> = {}): Post => {
       },
     } as Post['body'],
     createdAt: '2024-01-01T00:00:00.000Z',
-    excerpt: 'An excerpt.',
+    excerpt: richText(paragraph('An excerpt.')),
     id: `post-${counter}`,
     publishedAt: '2024-02-06T00:00:00.000Z',
     readTime: 3,

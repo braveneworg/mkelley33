@@ -118,6 +118,19 @@ test('a link in the CV to a Page leads to that Page', async ({ page }) => {
 });
 
 /**
+ * A post's excerpt is rich text, and the harness's post has one word of its
+ * excerpt in bold. Only a built site shows the whole chain: what the editor
+ * stores, the read that serves it, and the list that renders it.
+ */
+test('the blog lists a post with its excerpt as the owner set it', async ({ page }) => {
+  await page.goto('/blog');
+
+  const post = page.getByRole('article').filter({ hasText: 'E2E Post' });
+  await expect(post).toContainText('A deterministic post for the E2E suite.');
+  await expect(post.locator('strong')).toHaveText('deterministic');
+});
+
+/**
  * The privacy policy is a Page too, with two Blocks the owner cannot type
  * into (docs/adr/0002). A real server shows the whole chain: the Seed's
  * text, the consent code's own table, and a button that works once the

@@ -62,6 +62,16 @@ binding. Everything below it applies only once the thing it names exists.
   text before, and the live site's Pages and every kept version of them
   still store it: the field's read hook hands plain text over as rich text.
   Nothing migrates those records, so the hook stays.
+- A post's excerpt is rich text as well, narrower than the post's own:
+  `postExcerptField` in `src/collections/post-excerpt.ts` gives the owner
+  bold, italic, code and links, and `PostList` shows it through `BlockText`.
+  Where only words fit — the post's description for a search result or a
+  shared link, and the feed — read it through `postDescription`
+  (`src/lib/post-description.ts`), never the field itself. It was a plain
+  text box until 2026-12-05 and the owner typed Markdown into it; the live
+  site's posts still store that, and the field's read hook hands it over as
+  the rich text the Markdown describes. Nothing migrates those records.
+  Posts keep no versions, so the hook can go once every post has been saved.
 - The privacy policy is a Page with two Blocks nobody can type into, the
   Cookie inventory and Manage preferences (`docs/adr/0002`). What they show
   comes from `src/lib/consent/`, so do not give either a field. The Page

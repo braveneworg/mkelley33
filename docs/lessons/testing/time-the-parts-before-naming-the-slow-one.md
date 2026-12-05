@@ -73,6 +73,8 @@ got the work through and hid the question.
   Ask the next question as well: why a busy machine is enough to fail it.
 - Do not write a cause down until a second run has agreed with it, and not
   on the strength of a workaround that passed once.
+- Read the run that passed against the cause as well. If the thing blamed
+  was there while it passed, it is not the cause.
 - Fewer workers is a way to get a commit through, not a fix. The rule
   against raising `testTimeout` or rerunning until green stands.
 - To wait for a process by name from a script, break the pattern so it
@@ -81,3 +83,10 @@ got the work through and hid the question.
 **History:** 2026-12-05, found while pushing code blocks for posts (PR
 #74). Cost eight failed runs of three to four minutes each, and a lesson
 that named the wrong cause twice before this one.
+
+The same day a second session, making a post's excerpt rich text, failed
+six gates the same way and drafted a third lesson that named the load: wait
+until the load average is low, then run. The seventh gate passed and was
+taken as proof. That session's own record of the run shows a load of 41 in
+its last minute. The draft was deleted when this fix reached `main`; the
+gate then passed in 27 seconds.

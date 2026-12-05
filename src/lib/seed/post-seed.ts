@@ -11,15 +11,20 @@
 
 import { z } from 'zod';
 
-import { pagesLinkedInText, picturesInText, richTextSchema } from '@/lib/seed/seed-text';
-import { optionalText, type PictureSeed, text } from '@/lib/seed/seed-values';
+import {
+  pagesLinkedInText,
+  picturesInText,
+  type RichText,
+  richTextSchema,
+} from '@/lib/seed/seed-text';
+import { type PictureSeed, text } from '@/lib/seed/seed-values';
 
 /** Lower-case words joined by hyphens — what a URL fragment can carry unescaped. */
 const SLUG = /^[a-z0-9-]+$/;
 
 const postSeedSchema = z.strictObject({
   body: richTextSchema,
-  excerpt: optionalText,
+  excerpt: richTextSchema.nullable(),
   publishedAt: z.iso.datetime(),
   slug: z.string().regex(SLUG),
   tags: z.array(text),
@@ -35,8 +40,14 @@ export const postsSeedSchema = z
     message: 'two posts share a slug',
   });
 
-/** The addresses of the Pages this post links to. */
-export const pagesLinkedFromPost = ({ body }: PostSeed): string[] => pagesLinkedInText(body);
+/** The texts of a post: what it says, and the excerpt when it has one. */
+const textsOfPost = ({ body, excerpt }: PostSeed): RichText[] =>
+  excerpt === null ? [body] : [body, excerpt];
+
+/** The addresses of the Pages this post links to, from its text and its excerpt. */
+export const pagesLinkedFromPost = (post: PostSeed): string[] =>
+  textsOfPost(post).flatMap(pagesLinkedInText);
 
 /** The pictures this post shows, which the Seed uploads when it creates the post. */
-export const picturesInPost = ({ body }: PostSeed): PictureSeed[] => picturesInText(body);
+export const picturesInPost = (post: PostSeed): PictureSeed[] =>
+  textsOfPost(post).flatMap(picturesInText);
