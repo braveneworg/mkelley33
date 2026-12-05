@@ -58,7 +58,13 @@ binding. Everything below it applies only once the thing it names exists.
   itself is `OutsideArrow`; the header menu and the footer, which build
   their own anchors, place it after every link that leaves too. The other
   Blocks' links do not show it: the owner asked for the CV, the menus and
-  the footer (2026-11-25). These fields were plain
+  the footer (2026-11-25), and then for a post's body (2026-12-05):
+  `PostBody` takes `linkConverters` from `block-text.tsx`, so a link in a
+  post is resolved, opened and marked the way a link in a Block is. Where
+  the arrow lands is the browser's doing; `e2e/post-links.spec.ts` keeps it
+  beside the last word at a phone's widths. A link picked to a post leads
+  to `/blog/<slug>` while the post is published, and is bare words
+  otherwise; any other kind of record has no address. These fields were plain
   text before, and the live site's Pages and every kept version of them
   still store it: the field's read hook hands plain text over as rich text.
   Nothing migrates those records, so the hook stays.

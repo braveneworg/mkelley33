@@ -29,6 +29,23 @@ export const E2E_POST_CODE = [
   '};',
 ].join('\n');
 
+/** Where the post's one worded link leads: off the site. */
+export const E2E_POST_LINK = 'https://example.com/docs';
+
+/**
+ * An address typed into the post, which the editor makes a link of. It has
+ * no place to break and is wider than a phone, so the suite can see that it
+ * wraps instead of pushing the page sideways.
+ */
+export const E2E_POST_ADDRESS =
+  'https://example.com/an-address-with-no-place-to-break-that-is-wider-than-a-phone';
+
+const custom = (url: string): { linkType: 'custom'; newTab: boolean; url: string } => ({
+  linkType: 'custom',
+  newTab: false,
+  url,
+});
+
 const E2E_POST_BODY = {
   root: {
     children: [
@@ -51,6 +68,40 @@ const E2E_POST_BODY = {
         format: '',
         type: 'block',
         version: 2,
+      },
+      {
+        children: [
+          {
+            text: 'The post ends with a sentence long enough to wrap, and ',
+            type: 'text',
+            version: 1,
+          },
+          {
+            children: [{ text: 'the documentation it was written from', type: 'text', version: 1 }],
+            direction: null,
+            fields: custom(E2E_POST_LINK),
+            format: '',
+            indent: 0,
+            type: 'link',
+            version: 3,
+          },
+          { text: ' — see ', type: 'text', version: 1 },
+          {
+            children: [{ text: E2E_POST_ADDRESS, type: 'text', version: 1 }],
+            direction: null,
+            fields: custom(E2E_POST_ADDRESS),
+            format: '',
+            indent: 0,
+            type: 'autolink',
+            version: 2,
+          },
+          { text: '.', type: 'text', version: 1 },
+        ],
+        direction: null,
+        format: '',
+        indent: 0,
+        type: 'paragraph',
+        version: 1,
       },
     ],
     direction: null,

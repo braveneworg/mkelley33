@@ -8,6 +8,7 @@ import { render, screen } from '@testing-library/react';
 
 import { PostBody } from '@/components/blog/post-body';
 import type { Post } from '@/payload-types';
+import { autolink, docLink, link, pageLink, paragraph, richText } from '@/test/lexical';
 import { makePost } from '@/test/make-post';
 
 vi.mock('@/lib/highlight', () => ({
@@ -18,6 +19,59 @@ describe('PostBody', () => {
   it('renders paragraph text from a serialized lexical body', () => {
     render(<PostBody body={makePost().body} />);
     expect(screen.getByText('body text')).toBeInTheDocument();
+  });
+
+  it('puts an arrow after a link that leaves the site', () => {
+    const body = richText(paragraph('Read ', link('https://example.com/docs', 'the docs'), '.'));
+
+    render(<PostBody body={body} />);
+
+    expect(screen.getByRole('link', { name: /^the docs/ })).toHaveTextContent('↗');
+  });
+
+  it('puts an arrow after an address the editor turned into a link', () => {
+    render(<PostBody body={richText(paragraph(autolink('https://example.com')))} />);
+
+    expect(screen.getByRole('link')).toHaveTextContent('↗');
+  });
+
+  it('opens a link that leaves the site in a new tab without handing over the opener', () => {
+    render(<PostBody body={richText(paragraph(link('https://example.com', 'the docs')))} />);
+
+    const anchor = screen.getByRole('link');
+    expect(anchor).toHaveAttribute('target', '_blank');
+    expect(anchor).toHaveAttribute('rel', 'noopener noreferrer');
+  });
+
+  it('says aloud that a link that leaves the site opens a new tab', () => {
+    render(<PostBody body={richText(paragraph(link('https://example.com', 'the docs')))} />);
+
+    expect(screen.getByRole('link')).toHaveAccessibleName(/\(opens in new tab\)$/);
+  });
+
+  it('puts no arrow after a link to an address on this site', () => {
+    render(<PostBody body={richText(paragraph(link('/blog', 'every post')))} />);
+
+    expect(screen.getByRole('link')).toHaveTextContent(/^every post$/);
+  });
+
+  it('puts no arrow after a link to a Page', () => {
+    const uses = { _status: 'published', id: 'page-1', slug: 'uses' };
+
+    render(<PostBody body={richText(paragraph(pageLink(uses, 'what I use')))} />);
+
+    expect(screen.getByRole('link')).toHaveTextContent(/^what I use$/);
+  });
+
+  it('follows a link to another post to that post', () => {
+    const other = { id: 'post-1', slug: 'first-post', status: 'published' };
+
+    render(<PostBody body={richText(paragraph(docLink('posts', other, 'my first post')))} />);
+
+    expect(screen.getByRole('link', { name: 'my first post' })).toHaveAttribute(
+      'href',
+      '/blog/first-post'
+    );
   });
 
   it('renders a code block through the CodeSnippet converter', async () => {

@@ -116,14 +116,52 @@ describe('BlockText', () => {
     expect(screen.getByText('what I use')).toBeInTheDocument();
   });
 
-  /** The editor offers every kind of record; only a Page has an address of its own here. */
-  it('shows the words without a link when it points at something that is not a Page', () => {
-    const post = { _status: 'published', id: 'post-1', slug: 'first-post' };
+  it('follows a link to a post to the post', () => {
+    const post = { id: 'post-1', slug: 'first-post', status: 'published' };
 
     render(<BlockText data={richText(paragraph(docLink('posts', post, 'my first post')))} />);
 
+    expect(screen.getByRole('link', { name: 'my first post' })).toHaveAttribute(
+      'href',
+      '/blog/first-post'
+    );
+  });
+
+  it('puts no arrow after a link to a post, even when asked to', () => {
+    const post = { id: 'post-1', slug: 'first-post', status: 'published' };
+
+    render(
+      <BlockText arrows data={richText(paragraph(docLink('posts', post, 'my first post')))} />
+    );
+
+    expect(screen.getByRole('link')).toHaveTextContent(/^my first post$/);
+  });
+
+  it('shows the words without a link when the post is a draft', () => {
+    const draft = { id: 'post-1', slug: 'first-post', status: 'draft' };
+
+    render(<BlockText data={richText(paragraph(docLink('posts', draft, 'my first post')))} />);
+
     expect(screen.queryByRole('link')).not.toBeInTheDocument();
     expect(screen.getByText('my first post')).toBeInTheDocument();
+  });
+
+  /** A deleted post, or one a visitor may not read, leaves only its id behind. */
+  it('shows the words without a link when the post is gone', () => {
+    render(<BlockText data={richText(paragraph(docLink('posts', 'post-1', 'my first post')))} />);
+
+    expect(screen.queryByRole('link')).not.toBeInTheDocument();
+    expect(screen.getByText('my first post')).toBeInTheDocument();
+  });
+
+  /** The editor offers every kind of record; only a Page and a post have an address here. */
+  it('shows the words without a link when it points at neither a Page nor a post', () => {
+    const picture = { filename: 'portrait.jpg', id: 'media-1', slug: 'portrait' };
+
+    render(<BlockText data={richText(paragraph(docLink('media', picture, 'my portrait')))} />);
+
+    expect(screen.queryByRole('link')).not.toBeInTheDocument();
+    expect(screen.getByText('my portrait')).toBeInTheDocument();
   });
 
   it('shows the words without a link when the link has no address', () => {
