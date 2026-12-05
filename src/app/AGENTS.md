@@ -72,6 +72,12 @@ binding. Everything below it applies only once the thing it names exists.
   site's posts still store that, and the field's read hook hands it over as
   the rich text the Markdown describes. Nothing migrates those records.
   Posts keep no versions, so the hook can go once every post has been saved.
+- A post shows two dates, both typed by its author: `publishedAt`, and
+  `lastUpdatedAt` when the author gave one. `PostDates` in
+  `src/components/blog/` writes them for the list and for the post, and the
+  post's structured data carries the same two. Never show a visitor the
+  record's own `updatedAt` for a post: it moves on every save, typo fixes
+  included.
 - The privacy policy is a Page with two Blocks nobody can type into, the
   Cookie inventory and Manage preferences (`docs/adr/0002`). What they show
   comes from `src/lib/consent/`, so do not give either a field. The Page
