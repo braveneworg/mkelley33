@@ -27,6 +27,9 @@ const workflowSchema = z.object({
   jobs: z.record(z.string(), z.object({ steps: z.array(stepSchema).optional() })),
 });
 
+/** A composite action keeps its steps under `runs`, where a workflow has `jobs`. */
+const actionSchema = z.object({ runs: z.object({ steps: z.array(stepSchema) }) });
+
 export interface WorkflowStep {
   name?: string;
   run?: string;
@@ -46,6 +49,21 @@ export const stepsForJob = (source: string, jobId: string): WorkflowStep[] => {
     throw new Error(`job "${jobId}" not found in workflow`);
   }
   return job.steps ?? [];
+};
+
+/**
+ * Every action a workflow or a composite action runs (`owner/name@ref`, or
+ * `./path` for one in this repository), in file order. Throws when the source
+ * is neither: a caller checking versions can never be handed an empty list
+ * by a file it failed to read.
+ */
+export const actionsUsed = (source: string): string[] => {
+  const parsed: unknown = parse(source);
+  const workflow = workflowSchema.safeParse(parsed);
+  const steps = workflow.success
+    ? Object.values(workflow.data.jobs).flatMap((job) => job.steps ?? [])
+    : actionSchema.parse(parsed).runs.steps;
+  return steps.flatMap(({ uses }) => (uses === undefined ? [] : [uses]));
 };
 
 /** The production deploy job from the repo's single workflow file. */
