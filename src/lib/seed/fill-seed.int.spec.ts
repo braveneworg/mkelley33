@@ -1183,13 +1183,27 @@ describe('the Resume uploads collection', () => {
 
   /** The two addresses the Resume is served at promise a PDF and a Word file. */
   it('refuses an upload that is neither a PDF nor a Word file', async () => {
-    await expect(
-      payload.create({
-        collection: 'resume-files',
-        data: {},
-        file: { data: Buffer.from('plain text'), mimetype: 'text/plain', name: 'cv.txt', size: 10 },
-      })
-    ).rejects.toThrow();
+    // Payload logs a refusal as an error before it throws. This one is the
+    // point of the test, so it stays out of the run's output, where it read
+    // as a failure in a green suite.
+    const logged = vi.spyOn(payload.logger, 'error').mockImplementation(() => undefined);
+
+    try {
+      await expect(
+        payload.create({
+          collection: 'resume-files',
+          data: {},
+          file: {
+            data: Buffer.from('plain text'),
+            mimetype: 'text/plain',
+            name: 'cv.txt',
+            size: 10,
+          },
+        })
+      ).rejects.toThrow();
+    } finally {
+      logged.mockRestore();
+    }
   });
 });
 
