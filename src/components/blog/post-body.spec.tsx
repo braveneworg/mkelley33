@@ -62,11 +62,11 @@ describe('PostBody', () => {
     });
 
     expect(await screen.findByText('const x = 1;')).toBeInTheDocument();
-    expect(await screen.findByText('ts')).toBeInTheDocument();
+    expect(await screen.findByRole('figure', { name: 'TypeScript' })).toBeInTheDocument();
     expect(screen.getByText('body text')).toBeInTheDocument();
   });
 
-  it('falls back to an empty string and "text" language when a code block omits its fields', async () => {
+  it('shows a code block that omits its fields as empty plain text', async () => {
     const body = {
       root: {
         children: [
@@ -97,6 +97,6 @@ describe('PostBody', () => {
       );
     });
 
-    expect(await screen.findByText('text')).toBeInTheDocument();
+    expect(await screen.findByRole('figure', { name: 'Plain text' })).toBeInTheDocument();
   });
 });

@@ -1491,7 +1491,25 @@ export interface CollectionsWidget {
  * via the `definition` "CodeBlockFields".
  */
 export interface CodeBlockFields {
-  language: 'ts' | 'tsx' | 'js' | 'jsx' | 'bash' | 'json' | 'css' | 'html' | 'md' | 'text';
+  language:
+    | 'ts'
+    | 'tsx'
+    | 'js'
+    | 'jsx'
+    | 'bash'
+    | 'json'
+    | 'css'
+    | 'html'
+    | 'md'
+    | 'yaml'
+    | 'sql'
+    | 'graphql'
+    | 'prisma'
+    | 'python'
+    | 'docker'
+    | 'http'
+    | 'diff'
+    | 'text';
   code: string;
   id?: string | null;
   blockName?: string | null;

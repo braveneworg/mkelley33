@@ -2,22 +2,46 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
 
-import { codeToHtml } from 'shiki';
+import { codeToHtml, type ShikiTransformer } from 'shiki';
 
-const THEMES = { dark: 'github-dark-default', light: 'github-light-default' };
+import { normalizeLanguage } from '@/lib/code-languages';
+import { CODE_THEME } from '@/lib/code-theme';
 
-export const highlightCode = async (code: string, language: string): Promise<string> => {
-  try {
-    return await codeToHtml(code, {
-      defaultColor: 'light',
-      lang: language,
-      themes: THEMES,
-    });
-  } catch {
-    return codeToHtml(code, {
-      defaultColor: 'light',
-      lang: 'text',
-      themes: THEMES,
-    });
-  }
+/**
+ * Prepares each line for the stylesheet (`.shiki .line` in `globals.css`).
+ *
+ * The line's number goes on the line as `data-line` and is drawn from
+ * there, so a reader who selects the code selects no numbers with it.
+ *
+ * The line's code goes into one element of its own. A tab stop is measured
+ * from the start of the box the text is laid out in; with the number in
+ * that same box, the first tab of a line came out as wide as whatever was
+ * left before the next stop — a fraction of a character.
+ */
+const prepareLines: ShikiTransformer = {
+  line: (node, line) => {
+    node.properties['data-line'] = line;
+    node.children = [
+      {
+        children: node.children,
+        properties: { class: 'line-code' },
+        tagName: 'span',
+        type: 'element',
+      },
+    ];
+  },
+  name: 'prepare-lines',
 };
+
+/**
+ * A block of code as highlighted markup, safe to set as HTML: the
+ * highlighter escapes the code it is given. A language the site does not
+ * offer is shown as plain text. Blank lines at the end are dropped, so the
+ * last number belongs to a line with something on it.
+ */
+export const highlightCode = async (code: string, language: string): Promise<string> =>
+  codeToHtml(code.trimEnd(), {
+    lang: normalizeLanguage(language),
+    theme: CODE_THEME,
+    transformers: [prepareLines],
+  });
