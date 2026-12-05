@@ -58,6 +58,18 @@ describe('PostList', () => {
     expect(container.querySelector('article p')).not.toBeInTheDocument();
   });
 
+  it('shows the day the author says a post was last updated', () => {
+    render(<PostList posts={[makePost({ lastUpdatedAt: '2024-03-09T12:00:00.000Z' })]} />);
+
+    expect(screen.getByText(/^updated/)).toHaveTextContent('updated 2024-03-09');
+  });
+
+  it('shows no update for a post whose author gave none', () => {
+    render(<PostList posts={[makePost({ lastUpdatedAt: null })]} />);
+
+    expect(screen.queryByText(/^updated/)).not.toBeInTheDocument();
+  });
+
   it('renders the empty state when there are no posts', () => {
     render(<PostList posts={[]} />);
     expect(screen.getByText(/total 0/i)).toBeInTheDocument();

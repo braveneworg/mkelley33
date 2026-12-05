@@ -1097,6 +1097,14 @@ describe('fillSeed on posts', () => {
     ]);
   });
 
+  it('gives the post the last-updated date the Seed carries', async () => {
+    const updated = { ...post, lastUpdatedAt: '2024-03-09T12:00:00.000Z' };
+
+    await fillSeed(payload, { ...seed, posts: [updated] });
+
+    await expect(hello()).resolves.toMatchObject([{ lastUpdatedAt: '2024-03-09T12:00:00.000Z' }]);
+  });
+
   it('points a link in the post at the Page the Seed names by address', async () => {
     await fillSeed(payload, withPosts);
 

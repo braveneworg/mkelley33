@@ -7,6 +7,7 @@ import { notFound } from 'next/navigation';
 
 import { CommentsSection } from '@/components/blog/comments-section';
 import { PostBody } from '@/components/blog/post-body';
+import { PostDates } from '@/components/blog/post-dates';
 import { serializeJsonLd } from '@/lib/json-ld';
 import { postDescription } from '@/lib/post-description';
 import { listApprovedCommentsForPost } from '@/lib/repositories/comments';
@@ -56,6 +57,8 @@ export default async function PostPage({ params }: PageProps) {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     author: { '@type': 'Person', name: authorName },
+    // Only the date the author gave: the record's own moves on every save.
+    ...(post.lastUpdatedAt ? { dateModified: post.lastUpdatedAt } : {}),
     datePublished: post.publishedAt,
     description: postDescription(post),
     headline: post.title,
@@ -74,7 +77,7 @@ export default async function PostPage({ params }: PageProps) {
         {post.title}
       </h1>
       <p className="text-fg-muted mt-3 flex flex-wrap gap-x-4 font-mono text-xs">
-        <time dateTime={post.publishedAt}>{post.publishedAt.slice(0, 10)}</time>
+        <PostDates post={post} />
         {typeof post.readTime === 'number' ? <span>{post.readTime} min read</span> : null}
         {(post.tags ?? []).map((tag) => (
           <span className="text-phosphor" key={tag}>

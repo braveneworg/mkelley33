@@ -184,13 +184,15 @@ const captureServices = async (payload: Payload): Promise<ServiceSeed[]> => {
 
 const capturePost = async (
   reading: Reading,
-  { body, excerpt, publishedAt, slug, tags, title }: Post
+  { body, excerpt, lastUpdatedAt, publishedAt, slug, tags, title }: Post
 ): Promise<PostSeed> => {
   const refs = refsFor(reading, `post ${slug}`);
   return {
     body: await toSeedText(body, refs),
     // An excerpt the owner emptied is still a text, of one empty paragraph.
     excerpt: excerpt && wordsOfText(excerpt) !== '' ? await toSeedText(excerpt, refs) : null,
+    // No key at all for a post nobody updated, so such a post is written as before.
+    ...(lastUpdatedAt ? { lastUpdatedAt } : {}),
     publishedAt,
     slug,
     tags: tags ?? [],

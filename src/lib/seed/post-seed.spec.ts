@@ -58,6 +58,18 @@ describe('postsSeedSchema', () => {
     expect(postsSeedSchema.safeParse([{ ...post, publishedAt: 'last week' }]).success).toBe(false);
   });
 
+  it('accepts a post with the day it was last updated', () => {
+    const updated = { ...post, lastUpdatedAt: '2026-03-04T12:00:00.000Z' };
+
+    expect(postsSeedSchema.parse([updated])).toEqual([updated]);
+  });
+
+  it('rejects a last-updated date that is not a full timestamp', () => {
+    expect(postsSeedSchema.safeParse([{ ...post, lastUpdatedAt: 'yesterday' }]).success).toBe(
+      false
+    );
+  });
+
   /** Every post in the Seed is published, so there is no status to carry. */
   it('rejects a key it does not know', () => {
     expect(postsSeedSchema.safeParse([{ ...post, status: 'draft' }]).success).toBe(false);
