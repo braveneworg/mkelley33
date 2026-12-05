@@ -33,6 +33,12 @@ out: the two were within the noise of each other.
 - The E2E harness loads the machine the same way. Do not start the gate
   while `pnpm e2e` is still running, in this session or another.
 
+**Later:** most of those 1–3 seconds was not the fill. The harness rebuilt
+every index before every test, and that was what left the suite no room to
+share a machine — see
+[time the parts before naming the slow one](time-the-parts-before-naming-the-slow-one.md).
+Two suites at once still slow each other, and the rules above stand.
+
 **History:** 2026-11-25, links in the CV (PR #66). Cost three failed runs
 of about four minutes each before the other session's processes were
 noticed.
