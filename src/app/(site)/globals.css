@@ -15,6 +15,30 @@
   --text-muted: #5c6f66;
   --accent: #0d9155;
   --grid-line: rgba(23, 33, 28, 0.05);
+
+  /* What code is coloured with — one custom property per role the site's
+     syntax theme names (`src/lib/code-theme.ts`). The accent is too faint
+     for text this small on white, so keywords take a deeper green here;
+     `src/code-palette.spec.ts` holds every role to 4.5:1 on both themes. */
+  --code-fg: var(--text);
+  --code-comment: var(--text-muted);
+  --code-punctuation: #4f5f58;
+  --code-keyword: #0a7d49;
+  --code-string: #8a5800;
+  --code-function: #1459b8;
+  --code-type: #6941c6;
+  --code-constant: #b23c17;
+  --code-property: #1f6477;
+  --code-added: var(--code-keyword);
+  --code-removed: #c0262d;
+
+  /* A code block's margin: the column the line numbers sit in, and the gap
+     between it and the code. Their sum is how far the first character of
+     code is from the block's edge — `CodeSnippet` hangs the block out by
+     exactly that on a wide screen, so code starts where the prose does. */
+  --snippet-gutter: 2.75rem;
+  --snippet-gap: 1rem;
+  --snippet-hang: calc(var(--snippet-gutter) + var(--snippet-gap));
 }
 
 .dark {
@@ -26,6 +50,15 @@
   --text-muted: #7d93a5;
   --accent: #46e08a;
   --grid-line: rgba(120, 150, 170, 0.05);
+
+  --code-punctuation: #9db0bf;
+  --code-keyword: var(--accent);
+  --code-string: #f0c674;
+  --code-function: #7fbfff;
+  --code-type: #c4a7ff;
+  --code-constant: #ff9e80;
+  --code-property: #a8c8e0;
+  --code-removed: #ff8f8f;
 }
 
 @theme inline {
@@ -138,20 +171,79 @@ body {
   outline-offset: 2px;
 }
 
+/* A code block in a post. The highlighter writes this markup, so it cannot
+   carry utility classes: a `pre.shiki` holding one `span.line` per line,
+   each with its number in `data-line` and its code in a `span.line-code`
+   (`src/lib/highlight.ts`). */
 .shiki {
   overflow-x: auto;
-  padding: 1rem;
-  font-size: 0.85rem;
+  tab-size: 2;
+}
+
+/* The scrolling part takes the keyboard's focus, but its own ring would be
+   clipped by the block and covered by the line numbers. `CodeSnippet` draws
+   the ring around the whole block instead. */
+.shiki:focus-visible {
+  outline: none;
+}
+
+/* A grid, for two things a run of inline lines cannot do: the line breaks
+   between the spans stop being text (a grid drops white space between its
+   items), and every line is as wide as the longest one, so the margin
+   below has one edge however far the code scrolls. */
+.shiki code {
+  display: grid;
+  min-width: max-content;
+  font-size: 0.8125rem;
   line-height: 1.7;
 }
 
-.dark .shiki,
-.dark .shiki span {
-  color: var(--shiki-dark) !important;
-  background-color: var(--shiki-dark-bg) !important;
-  font-style: var(--shiki-dark-font-style) !important;
-  font-weight: var(--shiki-dark-font-weight) !important;
-  text-decoration: var(--shiki-dark-text-decoration) !important;
+@media (width >= 40rem) {
+  .shiki code {
+    font-size: 0.875rem;
+  }
+}
+
+.shiki .line {
+  padding-right: var(--snippet-gap);
+}
+
+/* The line number. It is drawn, not written, so selecting the code selects
+   no numbers; the empty alternative text keeps a screen reader from
+   reading one out before every line, and the plain declaration above it is
+   for a browser that does not know that syntax. It stays put while a long
+   line scrolls under it, which is why it has a background of its own. */
+.shiki .line::before {
+  content: attr(data-line);
+  content: attr(data-line) / '';
+  position: sticky;
+  left: 0;
+  display: inline-block;
+  width: var(--snippet-gutter);
+  margin-right: var(--snippet-gap);
+  padding-right: 0.75rem;
+  border-right: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  user-select: none;
+}
+
+/* A box of its own, so that a tab is measured from where the code starts
+   and not from the edge of the block, behind the number. */
+.shiki .line-code {
+  display: inline-block;
+}
+
+/* The block's top and bottom padding belongs to the first and last number,
+   so the rule beside the numbers runs the whole height of the block. */
+.shiki .line:first-child::before {
+  padding-top: 1rem;
+}
+
+.shiki .line:last-child::before {
+  padding-bottom: 1rem;
 }
 
 @media print {
@@ -164,6 +256,15 @@ body {
     --text-muted: #333333;
     --accent: #000000;
     --grid-line: transparent;
+    --code-punctuation: #000000;
+    --code-keyword: #000000;
+    --code-string: #000000;
+    --code-function: #000000;
+    --code-type: #000000;
+    --code-constant: #000000;
+    --code-property: #000000;
+    --code-added: #000000;
+    --code-removed: #000000;
   }
   nav,
   footer {
@@ -182,15 +283,5 @@ body {
   .cv-document a {
     color: #000000;
     text-decoration: none;
-  }
-  .shiki,
-  .shiki span,
-  .dark .shiki,
-  .dark .shiki span {
-    background-color: #ffffff !important;
-    color: #000000 !important;
-    font-style: normal !important;
-    font-weight: normal !important;
-    text-decoration: none !important;
   }
 }
