@@ -4,9 +4,15 @@
 
 import Link from 'next/link';
 
+import { BlockText } from '@/components/blocks/block-text';
+import { wordsOfText } from '@/lib/pages/text-words';
 import type { Post } from '@/payload-types';
 
 const isoDate = (value: string): string => value.slice(0, 10);
+
+/** An excerpt under its post's title: muted, with code in the terminal's face. */
+const EXCERPT =
+  'text-fg-muted mt-2 max-w-2xl space-y-2 leading-relaxed [&_code]:font-mono [&_code]:text-sm';
 
 export const PostList = ({ posts }: { posts: Post[] }) => {
   if (posts.length === 0) {
@@ -32,8 +38,9 @@ export const PostList = ({ posts }: { posts: Post[] }) => {
                 {post.title}
               </Link>
             </h2>
-            {post.excerpt ? (
-              <p className="text-fg-muted mt-2 max-w-2xl leading-relaxed">{post.excerpt}</p>
+            {/* An excerpt the owner emptied is still a text, of one empty paragraph. */}
+            {post.excerpt && wordsOfText(post.excerpt) !== '' ? (
+              <BlockText className={EXCERPT} data={post.excerpt} />
             ) : null}
           </article>
         </li>

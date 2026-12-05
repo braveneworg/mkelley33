@@ -7,6 +7,7 @@ import { BlocksFeature, lexicalEditor } from '@payloadcms/richtext-lexical';
 import { CodeBlock } from '@/collections/blocks/code-block';
 import { computeReadTime } from '@/collections/hooks/compute-read-time';
 import { revalidateAfterChange, revalidateAfterDelete } from '@/collections/hooks/revalidate-post';
+import { postExcerptField } from '@/collections/post-excerpt';
 
 import type { CollectionConfig } from 'payload';
 
@@ -21,7 +22,7 @@ export const Posts: CollectionConfig = {
     { name: 'slug', type: 'text', index: true, required: true, unique: true },
     { name: 'publishedAt', type: 'date', required: true },
     { name: 'tags', type: 'text', hasMany: true },
-    { name: 'excerpt', type: 'textarea' },
+    postExcerptField,
     {
       name: 'body',
       type: 'richText',

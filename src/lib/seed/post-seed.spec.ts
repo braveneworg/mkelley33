@@ -9,7 +9,7 @@ import { docLink, paragraph, richText } from '@/test/lexical';
 
 const post = {
   body: richText(paragraph('Hello.')),
-  excerpt: 'A first post.',
+  excerpt: richText(paragraph('A first post.')),
   publishedAt: '2026-01-02T12:00:00.000Z',
   slug: 'hello-world',
   tags: ['react'],
@@ -33,6 +33,17 @@ describe('postsSeedSchema', () => {
     const bare = { ...post, excerpt: null, tags: [] };
 
     expect(postsSeedSchema.parse([bare])).toEqual([bare]);
+  });
+
+  /** What the excerpt was before it took formatting, and what an old Seed would hold. */
+  it('rejects an excerpt that is plain text', () => {
+    expect(postsSeedSchema.safeParse([{ ...post, excerpt: 'A first post.' }]).success).toBe(false);
+  });
+
+  it('rejects an excerpt that points at a record the Seed cannot name', () => {
+    const excerpt = richText(paragraph(docLink('users', 'someone', 'the owner')));
+
+    expect(postsSeedSchema.safeParse([{ ...post, excerpt }]).success).toBe(false);
   });
 
   it('rejects two posts with the same slug', () => {
@@ -65,10 +76,25 @@ describe('pagesLinkedFromPost', () => {
 
     expect(pagesLinkedFromPost({ ...post, body })).toEqual(['contact']);
   });
+
+  it('lists the Pages its excerpt links to as well', () => {
+    const body = richText(paragraph(docLink('pages', 'contact', 'get in touch')));
+    const excerpt = richText(paragraph(docLink('pages', 'uses', 'what I use')));
+
+    expect(pagesLinkedFromPost({ ...post, body, excerpt })).toEqual(['contact', 'uses']);
+  });
 });
 
 describe('picturesInPost', () => {
   it('lists the pictures the post shows', () => {
     expect(picturesInPost({ ...post, body: richText(picture) })).toEqual([HEADSHOT]);
+  });
+
+  /**
+   * The excerpt's editor cannot place a picture, but a Seed written by hand
+   * can name one there, and the fill would upload it.
+   */
+  it('lists a picture named in its excerpt as well', () => {
+    expect(picturesInPost({ ...post, excerpt: richText(picture) })).toEqual([HEADSHOT]);
   });
 });

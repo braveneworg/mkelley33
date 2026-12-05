@@ -1106,6 +1106,17 @@ describe('fillSeed on posts', () => {
     });
   });
 
+  it('points a link in the excerpt at the Page the Seed names by address', async () => {
+    const excerpt = richText(words('In short: ', docLink('pages', 'blog', 'more posts')));
+
+    await fillSeed(payload, { ...seed, posts: [{ ...post, excerpt }] });
+
+    const [stored] = await hello();
+    expect(stored?.excerpt).toMatchObject({
+      root: { children: [{ children: [{}, { fields: { doc: { value: { slug: 'blog' } } } }] }] },
+    });
+  });
+
   it('uploads a picture the post shows', async () => {
     const pictured: Seed = { ...seed, posts: [{ ...post, body: richText(pictureInText) }] };
 

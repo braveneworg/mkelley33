@@ -9,7 +9,7 @@
  */
 
 import type { PostSeed } from '@/lib/seed/post-seed';
-import { toStoredText } from '@/lib/seed/seed-text';
+import { type StoredRefs, toStoredText } from '@/lib/seed/seed-text';
 import { withPictures } from '@/lib/seed/seed-uploads';
 
 import type { Payload } from 'payload';
@@ -32,7 +32,7 @@ export const postExists = async (
 const createPost = async (
   payload: Payload,
   directory: string,
-  { body, ...post }: PostSeed,
+  { body, excerpt, ...post }: PostSeed,
   pageIds: ReadonlyMap<string, string>
 ): Promise<number> => {
   const { uploads } = await withPictures(
@@ -40,9 +40,15 @@ const createPost = async (
     directory,
     () => postExists(payload, post),
     async (upload) => {
+      const refs: StoredRefs = { pageIds, upload };
       await payload.create({
         collection: POSTS,
-        data: { ...post, body: await toStoredText(body, { pageIds, upload }), status: 'published' },
+        data: {
+          ...post,
+          body: await toStoredText(body, refs),
+          excerpt: excerpt === null ? null : await toStoredText(excerpt, refs),
+          status: 'published',
+        },
       });
     }
   );

@@ -18,6 +18,7 @@
 
 import { findPublishedPages } from '@/collections/published-page';
 import { findPublishedSiteSettings } from '@/globals/published-site-settings';
+import { wordsOfText } from '@/lib/pages/text-words';
 import { captureFiles, isCarriedPicture } from '@/lib/seed/capture-files';
 import { capturePage, orNull, type StoredLink, toLinkSeed } from '@/lib/seed/capture-pages';
 import type { LinkSeed } from '@/lib/seed/page-seed';
@@ -181,14 +182,21 @@ const captureServices = async (payload: Payload): Promise<ServiceSeed[]> => {
   }));
 };
 
-const capturePost = async (reading: Reading, post: Post): Promise<PostSeed> => ({
-  body: await toSeedText(post.body, refsFor(reading, `post ${post.slug}`)),
-  excerpt: orNull(post.excerpt),
-  publishedAt: post.publishedAt,
-  slug: post.slug,
-  tags: post.tags ?? [],
-  title: post.title,
-});
+const capturePost = async (
+  reading: Reading,
+  { body, excerpt, publishedAt, slug, tags, title }: Post
+): Promise<PostSeed> => {
+  const refs = refsFor(reading, `post ${slug}`);
+  return {
+    body: await toSeedText(body, refs),
+    // An excerpt the owner emptied is still a text, of one empty paragraph.
+    excerpt: excerpt && wordsOfText(excerpt) !== '' ? await toSeedText(excerpt, refs) : null,
+    publishedAt,
+    slug,
+    tags: tags ?? [],
+    title,
+  };
+};
 
 /** The published posts, by slug so that a new one changes one place in the file. */
 const capturePosts = async (reading: Reading): Promise<PostSeed[]> => {

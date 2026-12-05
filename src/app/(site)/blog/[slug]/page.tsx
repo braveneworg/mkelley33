@@ -8,6 +8,7 @@ import { notFound } from 'next/navigation';
 import { CommentsSection } from '@/components/blog/comments-section';
 import { PostBody } from '@/components/blog/post-body';
 import { serializeJsonLd } from '@/lib/json-ld';
+import { postDescription } from '@/lib/post-description';
 import { listApprovedCommentsForPost } from '@/lib/repositories/comments';
 import { getPostBySlug, listPublishedPosts } from '@/lib/repositories/posts';
 import { getSiteSettings } from '@/lib/repositories/site-settings';
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!post) {
     return { title: 'command not found' };
   }
-  return { description: post.excerpt ?? undefined, title: post.title };
+  return { description: postDescription(post), title: post.title };
 }
 
 export default async function PostPage({ params }: PageProps) {
@@ -56,7 +57,7 @@ export default async function PostPage({ params }: PageProps) {
     '@type': 'BlogPosting',
     author: { '@type': 'Person', name: authorName },
     datePublished: post.publishedAt,
-    description: post.excerpt ?? undefined,
+    description: postDescription(post),
     headline: post.title,
     url: `${siteConfig.url}/blog/${post.slug}`,
   };

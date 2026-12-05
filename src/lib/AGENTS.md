@@ -92,7 +92,9 @@ binding. Everything below it applies only once the thing it names exists.
   the slots and the routes all read it) and `serve-resume.ts` (what both of
   its routes answer with),
   `https-url.ts` (the one rule for a link the owner types),
-  `json-ld.ts`, `rss.ts`, `highlight.ts`, `newsletter-tokens.ts`,
+  `json-ld.ts`, `rss.ts`, `post-description.ts` (a post's excerpt as the
+  words alone, for the places that take no formatting), `highlight.ts`,
+  `newsletter-tokens.ts`,
   `services-content.ts` (the `ServiceContent` type), and
   `db-backup.ts` (pure decisions for `scripts/db-backup.ts` /
   `scripts/db-restore.ts` — the wrappers keep the side effects).
