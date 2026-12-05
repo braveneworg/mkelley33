@@ -73,17 +73,17 @@ test('on a phone a long line scrolls inside its block, not the page', async ({ p
   expect(pageWidth).toBe(PHONE.width);
 });
 
-test('on a wide screen the code starts where the prose does', async ({ page }) => {
+test('on a wide screen the block starts where the prose does', async ({ page }) => {
   await page.setViewportSize(DESKTOP);
   await page.goto('/blog/e2e-post');
 
-  const left = (text: string): Promise<number> =>
-    page
-      .getByText(text)
-      .first()
-      .evaluate((element) => Math.round(element.getBoundingClientRect().left));
+  const left = (element: Element): number => Math.round(element.getBoundingClientRect().left);
 
-  // The block hangs its numbers out into the margin, which is what puts
-  // the first character of code under the first character of the text.
-  expect(await left('export')).toBe(await left('A deterministic post for the E2E suite.'));
+  // The block's own edge, not the code's: the numbers sit inside the column
+  // of text, and nothing reaches out into the margin beside it.
+  const [block, prose] = await Promise.all([
+    page.getByRole('figure', { name: 'TypeScript' }).evaluate(left),
+    page.getByText('A deterministic post for the E2E suite.').first().evaluate(left),
+  ]);
+  expect(block).toBe(prose);
 });
