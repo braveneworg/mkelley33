@@ -34,11 +34,11 @@
 
   /* A code block's margin: the column the line numbers sit in, and the gap
      between it and the code. Their sum is how far the first character of
-     code is from the block's edge — `CodeSnippet` hangs the block out by
-     exactly that on a wide screen, so code starts where the prose does. */
+     code is from the block's edge, and `CodeSnippet` sets the caption's
+     label in by the same, so the label stands over the code. */
   --snippet-gutter: 2.75rem;
   --snippet-gap: 1rem;
-  --snippet-hang: calc(var(--snippet-gutter) + var(--snippet-gap));
+  --snippet-indent: calc(var(--snippet-gutter) + var(--snippet-gap));
 }
 
 .dark {
