@@ -21,11 +21,6 @@ export default defineConfig((): ViteUserConfig => {
 
     // Cache directory for faster subsequent builds
     cacheDir: 'node_modules/.vite',
-
-    // Optimize build for faster test startup
-    esbuild: {
-      target: 'node24', // Use latest Node.js target for faster builds in test environment
-    },
     test: {
       coverage: {
         provider: 'v8',
@@ -44,8 +39,8 @@ export default defineConfig((): ViteUserConfig => {
           '**/*.{js,jsx,cjs,mjs,json}',
           '**/*.css',
           // Configuration files
-          '**/*.config.{ts,js,mjs,cjs}',
-          '**/vitest.config.ts',
+          '**/*.config.{ts,mts,js,mjs,cjs}',
+          '**/vitest.config.mts',
           '**/next.config.ts',
           '**/postcss.config.mjs',
           '**/eslint.config.mjs',
@@ -133,7 +128,7 @@ export default defineConfig((): ViteUserConfig => {
         '**/dist/**',
         '**/.next/**',
         '**/coverage/**',
-        '**/*.config.{ts,js,mjs,cjs}',
+        '**/*.config.{ts,mts,js,mjs,cjs}',
         '**/setupTests.ts',
         // The Playwright suite, which lives in the repo-root `e2e/` only.
         // Anchored rather than `**/e2e/**`, which also swallowed the unit

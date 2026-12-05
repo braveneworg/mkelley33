@@ -4,7 +4,7 @@
 
 // @vitest-environment node
 
-import { deployJobSteps, stepsForJob } from '@/lib/deploy/ci-workflow';
+import { actionsUsed, deployJobSteps, stepsForJob } from '@/lib/deploy/ci-workflow';
 
 const WORKFLOW = `
 name: CI
@@ -50,6 +50,31 @@ describe('stepsForJob', () => {
 
   it('throws on a source with no jobs table', () => {
     expect(() => stepsForJob('name: CI\n', 'deploy')).toThrow();
+  });
+});
+
+const ACTION = `
+name: Set up
+runs:
+  using: composite
+  steps:
+    # - uses: actions/cache@v1 — comments must not read as steps
+    - uses: pnpm/action-setup@v6
+    - run: pnpm install
+      shell: bash
+`;
+
+describe('actionsUsed', () => {
+  it('lists the actions of every job in a workflow, in file order', () => {
+    expect(actionsUsed(WORKFLOW)).toEqual(['actions/checkout@v4']);
+  });
+
+  it('lists the actions of a composite action', () => {
+    expect(actionsUsed(ACTION)).toEqual(['pnpm/action-setup@v6']);
+  });
+
+  it('throws on a source that is neither, never an empty list', () => {
+    expect(() => actionsUsed('name: CI\n')).toThrow();
   });
 });
 

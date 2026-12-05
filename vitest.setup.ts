@@ -197,7 +197,7 @@ if (typeof window !== 'undefined') {
 }
 
 // Clean up the DOM after each test to ensure isolation.
-// Mock call history is cleared automatically by clearMocks: true in vitest.config.ts.
+// Mock call history is cleared automatically by clearMocks: true in vitest.config.mts.
 afterEach(() => {
   cleanupFn();
 
