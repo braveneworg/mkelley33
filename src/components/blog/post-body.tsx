@@ -24,8 +24,13 @@ const converters: JSXConvertersFunction<PostNodeTypes> = ({ defaultConverters })
   },
 });
 
+/**
+ * The words of a post. The measure — the width a line of prose is held to —
+ * is on each piece of the text rather than on the whole: a code block is a
+ * `figure`, and it sets its own width (see `CodeSnippet`).
+ */
 export const PostBody = ({ body }: { body: Post['body'] }) => (
-  <div className="prose-terminal [&_a]:text-phosphor [&_h2]:text-phosphor mt-8 max-w-2xl leading-relaxed [&_a]:underline [&_a]:underline-offset-4 [&_code]:font-mono [&_code]:text-sm [&_h2]:mt-10 [&_h2]:font-mono [&_h2]:text-lg [&_h2]:font-bold [&_h3]:mt-8 [&_h3]:font-mono [&_h3]:font-bold [&_li]:my-1 [&_p]:my-4 [&_ul]:list-disc [&_ul]:pl-6">
-    <RichText converters={converters} data={body} />
+  <div className="prose-terminal [&_a]:text-phosphor [&_h2]:text-phosphor mt-8 leading-relaxed [&_a]:underline [&_a]:underline-offset-4 [&_code]:font-mono [&_code]:text-sm [&_h2]:mt-10 [&_h2]:font-mono [&_h2]:text-lg [&_h2]:font-bold [&_h3]:mt-8 [&_h3]:font-mono [&_h3]:font-bold [&_li]:my-1 [&_p]:my-4 [&_ul]:list-disc [&_ul]:pl-6 [&>:not(figure)]:max-w-2xl">
+    <RichText converters={converters} data={body} disableContainer />
   </div>
 );
