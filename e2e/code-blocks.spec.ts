@@ -4,7 +4,7 @@
 
 import { expect, test } from '@playwright/test';
 
-import { E2E_POST_CODE } from '@/lib/e2e/post-seed';
+import { E2E_POST_CODE, E2E_POST_CODE_NAME } from '@/lib/e2e/post-seed';
 
 import { seedDecidedConsent } from './consent-helpers';
 
@@ -36,6 +36,35 @@ test('a code block names its language and numbers its lines', async ({ page }) =
       lines.map((line) => getComputedStyle(line, '::before').content.split('"')[1])
     );
   expect(numbers).toEqual(Array.from({ length: LINE_COUNT }, (_, index) => String(index + 1)));
+});
+
+test('a code block shows the name it was given in the editor', async ({ page }) => {
+  await page.goto('/blog/e2e-post');
+
+  await expect(
+    page.getByRole('figure', { name: 'TypeScript' }).getByText(E2E_POST_CODE_NAME)
+  ).toBeVisible();
+});
+
+test('on a phone a long name wraps inside the caption', async ({ page }) => {
+  await page.setViewportSize(PHONE);
+  await page.goto('/blog/e2e-post');
+
+  const block = page.getByRole('figure', { name: 'TypeScript' });
+  const name = block.getByText(E2E_POST_CODE_NAME);
+  await expect(name).toBeVisible();
+
+  const copy = block.getByRole('button', { name: 'Copy code' });
+  const [nameRight, copyLeft, copyRight, pageWidth] = await Promise.all([
+    name.evaluate((element) => element.getBoundingClientRect().right),
+    copy.evaluate((element) => element.getBoundingClientRect().left),
+    copy.evaluate((element) => element.getBoundingClientRect().right),
+    page.evaluate(() => document.documentElement.scrollWidth),
+  ]);
+  // The name stops short of the copy button, and neither is off the screen.
+  expect(nameRight).toBeLessThanOrEqual(copyLeft);
+  expect(copyRight).toBeLessThanOrEqual(PHONE.width);
+  expect(pageWidth).toBe(PHONE.width);
 });
 
 test('a code block is coloured as its language', async ({ page }) => {

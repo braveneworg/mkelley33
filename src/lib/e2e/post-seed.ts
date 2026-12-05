@@ -29,6 +29,14 @@ export const E2E_POST_CODE = [
   '};',
 ].join('\n');
 
+/**
+ * The name the code block was given in the editor: a path with no place to
+ * break and wider than a phone, so the suite can see that it wraps inside
+ * the block's caption.
+ */
+export const E2E_POST_CODE_NAME =
+  'src/lib/greetings/a-directory-with-a-name-wider-than-a-phone/greet.ts';
+
 /** Where the post's one worded link leads: off the site. */
 export const E2E_POST_LINK = 'https://example.com/docs';
 
@@ -59,7 +67,7 @@ const E2E_POST_BODY = {
       },
       {
         fields: {
-          blockName: '',
+          blockName: E2E_POST_CODE_NAME,
           blockType: 'code',
           code: E2E_POST_CODE,
           id: 'e2e0c0de0000000000000001',
