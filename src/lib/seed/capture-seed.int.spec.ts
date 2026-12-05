@@ -625,6 +625,28 @@ describe('captureSeed on posts', () => {
     ]);
   });
 
+  it('takes the day the author says a post was last updated', async () => {
+    const { id } = await post('first', 'published');
+    await payload.update({
+      collection: 'posts',
+      data: { lastUpdatedAt: '2024-03-09T12:00:00.000Z' },
+      id,
+    });
+
+    const { content } = await capture();
+
+    expect(content.posts).toMatchObject([{ lastUpdatedAt: '2024-03-09T12:00:00.000Z' }]);
+  });
+
+  /** A post nobody updated is written as it always was, with no such key. */
+  it('writes no last-updated date for a post that has none', async () => {
+    await post('first', 'published');
+
+    const { content } = await capture();
+
+    expect(content.posts[0]).not.toHaveProperty('lastUpdatedAt');
+  });
+
   it('names the Page a link in the excerpt points at by its address', async () => {
     const { id } = await post('first', 'published');
     await payload.update({

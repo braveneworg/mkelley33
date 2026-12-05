@@ -25,6 +25,8 @@ const SLUG = /^[a-z0-9-]+$/;
 const postSeedSchema = z.strictObject({
   body: richTextSchema,
   excerpt: richTextSchema.nullable(),
+  /** Present only on a post whose author gave it a last-updated date. */
+  lastUpdatedAt: z.iso.datetime().optional(),
   publishedAt: z.iso.datetime(),
   slug: z.string().regex(SLUG),
   tags: z.array(text),

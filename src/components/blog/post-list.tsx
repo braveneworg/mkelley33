@@ -5,10 +5,9 @@
 import Link from 'next/link';
 
 import { BlockText } from '@/components/blocks/block-text';
+import { PostDates } from '@/components/blog/post-dates';
 import { wordsOfText } from '@/lib/pages/text-words';
 import type { Post } from '@/payload-types';
-
-const isoDate = (value: string): string => value.slice(0, 10);
 
 /** An excerpt under its post's title: muted, with code in the terminal's face. */
 const EXCERPT =
@@ -24,7 +23,7 @@ export const PostList = ({ posts }: { posts: Post[] }) => {
         <li className="py-6 first:pt-0" key={post.id}>
           <article>
             <div className="text-fg-muted flex flex-wrap items-baseline gap-x-4 gap-y-1 font-mono text-xs">
-              <time dateTime={post.publishedAt}>{isoDate(post.publishedAt)}</time>
+              <PostDates post={post} />
               {typeof post.readTime === 'number' ? <span>{post.readTime} min</span> : null}
               {(post.tags ?? []).map((tag) => (
                 <span className="text-phosphor" key={tag}>

@@ -697,6 +697,7 @@ export interface Post {
   title: string;
   slug: string;
   publishedAt: string;
+  lastUpdatedAt?: string | null;
   tags?: string[] | null;
   excerpt?: {
     root: {
@@ -1271,6 +1272,7 @@ export interface PostsSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
   publishedAt?: T;
+  lastUpdatedAt?: T;
   tags?: T;
   excerpt?: T;
   body?: T;

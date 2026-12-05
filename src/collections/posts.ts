@@ -21,6 +21,7 @@ export const Posts: CollectionConfig = {
     { name: 'title', type: 'text', required: true },
     { name: 'slug', type: 'text', index: true, required: true, unique: true },
     { name: 'publishedAt', type: 'date', required: true },
+    { name: 'lastUpdatedAt', type: 'date', label: 'Last updated' },
     { name: 'tags', type: 'text', hasMany: true },
     postExcerptField,
     {
