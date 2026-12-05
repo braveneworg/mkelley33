@@ -102,6 +102,11 @@ binding. Everything below it applies only once the thing it names exists.
   shown under, are one list: `src/lib/code-languages.ts`. Adding one means
   adding it there, running `pnpm generate:types`, and giving it a sample in
   `src/lib/highlight.spec.ts`, which fails until it has one.
+- A code block's label in the editor — the box beside the word "Code",
+  Payload's own `blockName` — is shown to the visitor in the block's caption,
+  ahead of the language. It is usually the file the code is from. A block
+  without one shows its language alone. It may break anywhere: a path has no
+  place to break.
 - The colours are the site's, not a stock theme's. `src/lib/code-theme.ts`
   maps the grammar's scopes onto a few roles, and each role is a custom
   property, `--code-<role>`, set for both themes in `globals.css`. Change a

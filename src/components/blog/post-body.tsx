@@ -22,6 +22,7 @@ const converters: JSXConvertersFunction<PostNodeTypes> = ({ defaultConverters })
       <CodeSnippet
         code={String(node.fields.code ?? '')}
         language={String(node.fields.language ?? 'text')}
+        name={node.fields.blockName}
       />
     ),
   },

@@ -120,6 +120,42 @@ describe('PostBody', () => {
     expect(screen.getByText('body text')).toBeInTheDocument();
   });
 
+  it('shows the name a code block was given in the editor', async () => {
+    const body = {
+      root: {
+        children: [
+          {
+            fields: {
+              blockName: 'src/lib/greet.ts',
+              blockType: 'code',
+              code: 'const x = 1;',
+              id: 'a1b2c3d4e5f60718293a4b5c',
+              language: 'ts',
+            },
+            format: '',
+            type: 'block',
+            version: 2,
+          },
+        ],
+        direction: null,
+        format: '',
+        indent: 0,
+        type: 'root',
+        version: 1,
+      },
+    } as Post['body'];
+
+    await act(async () => {
+      render(
+        <Suspense fallback={null}>
+          <PostBody body={makePost({ body }).body} />
+        </Suspense>
+      );
+    });
+
+    expect(await screen.findByText('src/lib/greet.ts')).toBeInTheDocument();
+  });
+
   it('shows a code block that omits its fields as empty plain text', async () => {
     const body = {
       root: {
