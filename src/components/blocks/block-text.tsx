@@ -20,7 +20,7 @@ const OUTSIDE = /^https?:\/\//i;
 /**
  * The Page a link points at, as `resolveLink` judges one, or null when
  * there is none to follow: the editor lets a link point at any kind of
- * record, and only a Page has an address of its own here.
+ * record, and this one is not a Page (see `linkedPostHref` for a post).
  */
 const linkedPage = (doc: LinkTarget['doc']): LinkedPage | null => {
   const value = doc?.relationTo === 'pages' ? doc.value : null;
@@ -35,10 +35,24 @@ const linkedPage = (doc: LinkTarget['doc']): LinkedPage | null => {
 };
 
 /**
+ * The address of the post a link points at, or null when there is none to
+ * follow: a draft, or an id rather than a document — the post is gone, or
+ * the reader may not see it.
+ */
+const linkedPostHref = (doc: LinkTarget['doc']): null | string => {
+  const value = doc?.relationTo === 'posts' ? doc.value : null;
+  if (typeof value !== 'object' || value === null) {
+    return null;
+  }
+  const { slug, status } = value;
+  return typeof slug === 'string' && status === 'published' ? `/blog/${slug}` : null;
+};
+
+/**
  * Where a link in the text leads, or null when it leads nowhere: no address
- * typed, or a Page that is unpublished or deleted. A link to a Page goes
- * through `resolveLink`, so it is hidden exactly when a menu item pointing
- * at the same Page would be.
+ * typed, or a Page or a post that is unpublished or deleted. A link to a
+ * Page goes through `resolveLink`, so it is hidden exactly when a menu item
+ * pointing at the same Page would be.
  */
 const linkTarget = ({
   doc,
@@ -46,6 +60,10 @@ const linkTarget = ({
   url,
 }: LinkTarget): null | { external: boolean; href: string } => {
   if (linkType === 'internal') {
+    const postHref = linkedPostHref(doc);
+    if (postHref !== null) {
+      return { external: false, href: postHref };
+    }
     // `resolveLink` needs a label to resolve anything; the text has its own words.
     return resolveLink({ label: 'link', page: linkedPage(doc) });
   }

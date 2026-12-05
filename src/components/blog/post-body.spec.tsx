@@ -8,7 +8,7 @@ import { render, screen } from '@testing-library/react';
 
 import { PostBody } from '@/components/blog/post-body';
 import type { Post } from '@/payload-types';
-import { autolink, link, pageLink, paragraph, richText } from '@/test/lexical';
+import { autolink, docLink, link, pageLink, paragraph, richText } from '@/test/lexical';
 import { makePost } from '@/test/make-post';
 
 vi.mock('@/lib/highlight', () => ({
@@ -61,6 +61,17 @@ describe('PostBody', () => {
     render(<PostBody body={richText(paragraph(pageLink(uses, 'what I use')))} />);
 
     expect(screen.getByRole('link')).toHaveTextContent(/^what I use$/);
+  });
+
+  it('follows a link to another post to that post', () => {
+    const other = { id: 'post-1', slug: 'first-post', status: 'published' };
+
+    render(<PostBody body={richText(paragraph(docLink('posts', other, 'my first post')))} />);
+
+    expect(screen.getByRole('link', { name: 'my first post' })).toHaveAttribute(
+      'href',
+      '/blog/first-post'
+    );
   });
 
   it('renders a code block through the CodeSnippet converter', async () => {

@@ -63,6 +63,80 @@ describe('listPublishedPosts', () => {
 });
 
 describe('getPostBySlug', () => {
+  /** What a link in the body is resolved from: the post it points at, as a visitor may read it. */
+  describe('a post whose body links to other posts', () => {
+    const linkTo = (id: string, words: string) => ({
+      children: [{ text: words, type: 'text', version: 1 }],
+      direction: null,
+      fields: { doc: { relationTo: 'posts', value: id }, linkType: 'internal', newTab: false },
+      format: '',
+      indent: 0,
+      type: 'link',
+      version: 3,
+    });
+
+    const linkedValues = async (): Promise<unknown[]> => {
+      const post = await repo.getPostBySlug('linking-post');
+      const [paragraph] = post?.body.root.children ?? [];
+      const links = (paragraph?.children ?? []) as { fields: { doc: { value: unknown } } }[];
+      return links.map(({ fields }) => fields.doc.value);
+    };
+
+    beforeAll(async () => {
+      const idOf = async (slug: string): Promise<string> => {
+        const found = await harness.payload.find({
+          collection: 'posts',
+          overrideAccess: true,
+          where: { slug: { equals: slug } },
+        });
+        return String(found.docs[0]?.id);
+      };
+      const linking = {
+        root: {
+          ...body.root,
+          children: [
+            {
+              ...body.root.children[0],
+              children: [
+                linkTo(await idOf('older-post'), 'an older post'),
+                linkTo(await idOf('secret-draft'), 'a draft'),
+              ],
+            },
+          ],
+        },
+      } as Post['body'];
+      await harness.payload.create({
+        collection: 'posts',
+        data: {
+          body: linking,
+          publishedAt: '2022-01-01T00:00:00.000Z',
+          slug: 'linking-post',
+          status: 'published',
+          title: 'linking-post',
+        },
+        overrideAccess: true,
+      });
+    });
+
+    afterAll(async () => {
+      await harness.payload.delete({
+        collection: 'posts',
+        overrideAccess: true,
+        where: { slug: { equals: 'linking-post' } },
+      });
+    });
+
+    it('hands over a published post it links to, with its address', async () => {
+      const [published] = await linkedValues();
+      expect(published).toMatchObject({ slug: 'older-post', status: 'published' });
+    });
+
+    it('hands over only the id of a draft it links to', async () => {
+      const [, draft] = await linkedValues();
+      expect(typeof draft).toBe('string');
+    });
+  });
+
   it('returns the published post', async () => {
     const post = await repo.getPostBySlug('older-post');
     expect(post?.title).toBe('older-post');
