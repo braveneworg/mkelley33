@@ -10,7 +10,7 @@ import { SiteAnchor } from '@/components/blocks/site-link';
 import { type LinkedPage, resolveLink } from '@/lib/pages/links';
 
 import type { DefaultNodeTypes, SerializedLinkNode } from '@payloadcms/richtext-lexical';
-import type { JSXConvertersFunction } from '@payloadcms/richtext-lexical/react';
+import type { JSXConverters, JSXConvertersFunction } from '@payloadcms/richtext-lexical/react';
 
 type LinkTarget = SerializedLinkNode['fields'];
 
@@ -105,23 +105,35 @@ const TextHeading = ({ children, tag }: { children: React.ReactNode; tag: string
   );
 };
 
+/**
+ * How a link in rich text is shown, wherever the text is: one the owner
+ * made and one the editor made of a typed address alike. `arrows` puts an
+ * arrow after each that leaves the site. A post's body, which is not shown
+ * through `BlockText`, takes its links from here too.
+ */
+export const linkConverters = (
+  arrows: boolean
+): Pick<JSXConverters<DefaultNodeTypes>, 'autolink' | 'link'> => ({
+  autolink: ({ node, nodesToJSX }) => (
+    <TextLink arrow={arrows} target={node.fields}>
+      {nodesToJSX({ nodes: node.children })}
+    </TextLink>
+  ),
+  link: ({ node, nodesToJSX }) => (
+    <TextLink arrow={arrows} target={node.fields}>
+      {nodesToJSX({ nodes: node.children })}
+    </TextLink>
+  ),
+});
+
 /** How each kind of node is shown; `arrows` puts one after a link that leaves the site. */
 const convertersWith =
   (arrows: boolean): JSXConvertersFunction<DefaultNodeTypes> =>
   ({ defaultConverters }) => ({
     ...defaultConverters,
-    autolink: ({ node, nodesToJSX }) => (
-      <TextLink arrow={arrows} target={node.fields}>
-        {nodesToJSX({ nodes: node.children })}
-      </TextLink>
-    ),
+    ...linkConverters(arrows),
     heading: ({ node, nodesToJSX }) => (
       <TextHeading tag={node.tag}>{nodesToJSX({ nodes: node.children })}</TextHeading>
-    ),
-    link: ({ node, nodesToJSX }) => (
-      <TextLink arrow={arrows} target={node.fields}>
-        {nodesToJSX({ nodes: node.children })}
-      </TextLink>
     ),
   });
 
