@@ -2,16 +2,20 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
 
-import { CODE_LANGUAGES, CodeBlock } from '@/collections/blocks/code-block';
+import { CodeBlock } from '@/collections/blocks/code-block';
+import { CODE_LANGUAGES, labelForLanguage } from '@/lib/code-languages';
 
 const jsx = CodeBlock.jsx;
 
 describe('CodeBlock field config', () => {
-  it('offers every supported language as a select option', () => {
+  it('offers every supported language as a select option, by name', () => {
     const language = CodeBlock.fields.find((f) => 'name' in f && f.name === 'language');
     const options = language && 'options' in language ? language.options : undefined;
 
-    expect(options).toEqual(CODE_LANGUAGES.map((value) => ({ label: value, value })));
+    expect(options).toEqual(
+      CODE_LANGUAGES.map((value) => ({ label: labelForLanguage(value), value }))
+    );
+    expect(options).toContainEqual({ label: 'TypeScript', value: 'ts' });
   });
 });
 
