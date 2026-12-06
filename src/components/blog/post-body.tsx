@@ -31,7 +31,7 @@ const converters: JSXConvertersFunction<PostNodeTypes> = ({ defaultConverters })
 /**
  * The words of a post. The measure — the width a line of prose is held to —
  * is on each piece of the text rather than on the whole: a code block is a
- * `figure`, and it sets its own width (see `CodeSnippet`).
+ * `figure`, and it fills the post's column instead (see `CodeSnippet`).
  *
  * A link's words may break anywhere: they are often the address itself,
  * which has no place to break and would push the page sideways on a phone.

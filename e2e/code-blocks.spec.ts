@@ -10,7 +10,7 @@ import { seedDecidedConsent } from './consent-helpers';
 
 /**
  * A code block's look is the stylesheet's doing — numbers drawn beside the
- * lines, colours from custom properties, a width of its own — and a unit
+ * lines, colours from custom properties, the width of the column — and a unit
  * spec, which lays nothing out, cannot see any of it. Only a built page in
  * a browser can.
  */
@@ -115,4 +115,35 @@ test('on a wide screen the block starts where the prose does', async ({ page }) 
     page.getByText('A deterministic post for the E2E suite.').first().evaluate(left),
   ]);
   expect(block).toBe(prose);
+});
+
+test("on a wide screen the block is as wide as the post's column", async ({ page }) => {
+  await page.setViewportSize(DESKTOP);
+  await page.goto('/blog/e2e-post');
+
+  const block = page.getByRole('figure', { name: 'TypeScript' });
+  await expect(block).toBeVisible();
+
+  // The column is the post's `article`, less its side padding. The seeded
+  // code is far narrower than that, so a block that sized itself to its
+  // longest line would stop short of the column's right edge.
+  const [blockEdges, columnEdges] = await Promise.all([
+    block.evaluate((element) => {
+      const { left, right } = element.getBoundingClientRect();
+      return [Math.round(left), Math.round(right)];
+    }),
+    block.evaluate((element) => {
+      const column = element.closest('article');
+      if (!column) {
+        return [];
+      }
+      const { left, right } = column.getBoundingClientRect();
+      const { paddingLeft, paddingRight } = getComputedStyle(column);
+      return [
+        Math.round(left + Number.parseFloat(paddingLeft)),
+        Math.round(right - Number.parseFloat(paddingRight)),
+      ];
+    }),
+  ]);
+  expect(blockEdges).toEqual(columnEdges);
 });

@@ -114,7 +114,8 @@ binding. Everything below it applies only once the thing it names exists.
 - The highlighter writes the markup, so the rules for it — the numbers, the
   margin they sit in — are plain CSS under `.shiki` in `globals.css`:
   markup the highlighter generates cannot carry utility classes.
-- A block sets its own width, which is why `PostBody` holds each piece of
+- A block fills the post's column, which is wider than the measure (the
+  owner's call, 2026-12-06), which is why `PostBody` holds each piece of
   prose to the measure instead of the whole post. The numbers are drawn
   from `data-line`; they are not text, so they are neither selected nor
   copied. Nothing here can be judged by a component spec — look at it in a
