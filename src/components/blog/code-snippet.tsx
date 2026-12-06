@@ -17,13 +17,13 @@ interface CodeSnippetProps {
  * of the code itself — the numbers, the colours — is in `globals.css` under
  * `.shiki`, because the highlighter writes that markup.
  *
- * The block starts where the prose does and sets its own width. On a phone
- * it runs to both edges of the screen, which is what `-mx-5` undoes: the
- * post's own side padding. From there up its left edge is the text's, and
- * it is as wide as its longest line needs: at least the prose's measure and
- * at most the page. The caption's label is set in by the width of the
- * block's margin (`--snippet-indent`), so it stands over the code and not
- * over the numbers.
+ * The block is as wide as the post's column, which is wider than the prose:
+ * the prose is held to a measure and the code is not. On a phone it runs to
+ * both edges of the screen, which is what `-mx-5` undoes: the post's own
+ * side padding. From there up its left edge is the text's and its right
+ * edge is the column's, however short its lines are. The caption's label
+ * is set in by the width of the block's margin (`--snippet-indent`), so it
+ * stands over the code and not over the numbers.
  *
  * `name` is what the author typed beside the word "Code" in the editor —
  * most often the file the code is from. A block with one shows it ahead of
@@ -38,7 +38,7 @@ export const CodeSnippet = async ({ code, language, name }: CodeSnippetProps) =>
   return (
     <figure
       aria-label={shownName ? `${shownName}, ${label}` : label}
-      className="border-edge bg-surface has-[.shiki:focus-visible]:outline-phosphor -mx-5 my-8 overflow-hidden border-y has-[.shiki:focus-visible]:outline-2 has-[.shiki:focus-visible]:outline-offset-2 sm:mx-0 sm:w-fit sm:max-w-full sm:min-w-[min(100%,var(--container-2xl))] sm:rounded-lg sm:border"
+      className="border-edge bg-surface has-[.shiki:focus-visible]:outline-phosphor -mx-5 my-8 overflow-hidden border-y has-[.shiki:focus-visible]:outline-2 has-[.shiki:focus-visible]:outline-offset-2 sm:mx-0 sm:rounded-lg sm:border"
     >
       <figcaption className="border-edge flex items-center justify-between gap-4 border-b py-2 pr-4 pl-(--snippet-indent)">
         <div className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1 font-mono text-xs">
