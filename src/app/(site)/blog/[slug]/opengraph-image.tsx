@@ -7,7 +7,7 @@ import { join } from 'node:path';
 
 import { ImageResponse } from 'next/og';
 
-import { OPEN_GRAPH_IMAGE_SIZE } from '@/lib/open-graph';
+import { OPEN_GRAPH_BACKGROUND, OPEN_GRAPH_IMAGE_SIZE, OPEN_GRAPH_PADDING } from '@/lib/open-graph';
 import { getPostBySlug } from '@/lib/repositories/posts';
 
 export const alt = 'blog post — mkelley33.com';
@@ -34,14 +34,14 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   return new ImageResponse(
     <div
       style={{
-        backgroundColor: '#0b0f14',
+        backgroundColor: OPEN_GRAPH_BACKGROUND,
         color: '#d7e2e9',
         display: 'flex',
         flexDirection: 'column',
         fontFamily: 'JetBrains Mono',
         height: '100%',
         justifyContent: 'center',
-        padding: 80,
+        padding: OPEN_GRAPH_PADDING,
         width: '100%',
       }}
     >

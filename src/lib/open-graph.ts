@@ -18,6 +18,25 @@ import type { Post } from '@/payload-types';
 /** The size every scraper asks for: 1.91 to 1, wide enough for a large card. */
 export const OPEN_GRAPH_IMAGE_SIZE = { height: 630, width: 1200 } as const;
 
+/** The dark theme's canvas (`--bg`), which both pictures are drawn on. */
+export const OPEN_GRAPH_BACKGROUND = '#0b0f14';
+
+/** The space both pictures keep clear around what they show. */
+export const OPEN_GRAPH_PADDING = 80;
+
+/** How wide the owner's portrait is drawn on the site's picture: a circle. */
+export const OPEN_GRAPH_PORTRAIT_SIZE = 300;
+
+/**
+ * The middle of that portrait: against the right-hand padding, halfway
+ * down. The route lays the picture out to put it here, and the specs look
+ * here for it.
+ */
+export const OPEN_GRAPH_PORTRAIT_CENTRE = {
+  x: OPEN_GRAPH_IMAGE_SIZE.width - OPEN_GRAPH_PADDING - OPEN_GRAPH_PORTRAIT_SIZE / 2,
+  y: OPEN_GRAPH_IMAGE_SIZE.height / 2,
+} as const;
+
 /** The site is written in one language; `<html lang>` says the same. */
 const LOCALE = 'en_US';
 

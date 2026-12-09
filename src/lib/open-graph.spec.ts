@@ -2,12 +2,29 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
 
-import { OPEN_GRAPH_IMAGE_SIZE, postOpenGraph, siteOpenGraph } from '@/lib/open-graph';
+import {
+  OPEN_GRAPH_IMAGE_SIZE,
+  OPEN_GRAPH_PADDING,
+  OPEN_GRAPH_PORTRAIT_CENTRE,
+  OPEN_GRAPH_PORTRAIT_SIZE,
+  postOpenGraph,
+  siteOpenGraph,
+} from '@/lib/open-graph';
 import { makePost } from '@/test/make-post';
 
 describe('the picture a shared link shows', () => {
   it('is the size a large card is drawn at', () => {
     expect(OPEN_GRAPH_IMAGE_SIZE).toEqual({ height: 630, width: 1200 });
+  });
+
+  /** Where the specs look for the portrait, and where the route puts it. */
+  it('has the portrait at its right, halfway down and clear of the edge', () => {
+    // 80 pixels of padding and a 300 pixel portrait, on a 1200 by 630 card.
+    expect({
+      centre: OPEN_GRAPH_PORTRAIT_CENTRE,
+      padding: OPEN_GRAPH_PADDING,
+      size: OPEN_GRAPH_PORTRAIT_SIZE,
+    }).toEqual({ centre: { x: 970, y: 315 }, padding: 80, size: 300 });
   });
 });
 

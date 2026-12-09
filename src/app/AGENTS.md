@@ -136,7 +136,17 @@ binding. Everything below it applies only once the thing it names exists.
   metadata by itself. The site's sits under `(site)/`, not above it, so
   that its address comes from the layout's `metadataBase` and the home
   page's own `openGraph` keeps it.
-- A picture is drawn when it is first asked for, never by a build, and
+- The site's picture shows the owner's portrait beside the words. It is
+  not a file in the repo and not a setting: it is the picture of the home
+  Page's first Terminal Block set to "Round portrait" (`findPortrait` in
+  `src/lib/pages/portrait.ts`), read from storage by `readMediaFile` and
+  cut to a square PNG by `portraitForCard`. A home Page that shows no
+  portrait gets the picture of words alone. One it shows and storage
+  cannot hand over is not caught — it fails the build, as any Owner
+  content that cannot be read does. The build draws this picture. Whether
+  saving the home Page redraws it before the next deploy has not been
+  checked: after changing the portrait, fetch the picture and look.
+- A post's picture is drawn when it is first asked for, never by a build, and
   Satori refuses a `div` with more than one child unless it is a flex box
   — `text {value} text` is three children. Every post's picture was an
   error page for that reason from the day it was written until 2026-12-09.
