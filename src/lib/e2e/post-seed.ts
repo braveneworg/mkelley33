@@ -18,16 +18,27 @@ export interface SeedE2ePostResult {
 }
 
 /**
- * The post's one code block: four lines, the second far wider than a phone,
- * so the suite can see the line numbers and that a long line scrolls inside
+ * The post's one code block. Its second line is far wider than a phone, so
+ * the suite can see the line numbers and that a long line scrolls inside
  * its block instead of pushing the page sideways.
+ *
+ * Its fifth line starts with a tab, which is what the editor stored for a
+ * line typed under one four spaces in while it still wrote tabs
+ * (`CodeBlock`): the suite can see that the two stand level on the post.
  */
 export const E2E_POST_CODE = [
   'export const greet = (name: string): string => {',
   '  // A line a good deal longer than a phone is wide, which the block has to scroll.',
+  "  if (name === '') {",
+  "    const nobody = 'hello';",
+  '\treturn nobody;',
+  '  }',
   "  return 'hello ' + name;",
   '};',
 ].join('\n');
+
+/** How many columns in each line of {@link E2E_POST_CODE} starts. */
+export const E2E_POST_CODE_INDENTS = [0, 2, 2, 4, 4, 2, 2, 0];
 
 /**
  * The name the code block was given in the editor: a path with no place to
