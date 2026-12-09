@@ -7,11 +7,12 @@ import { join } from 'node:path';
 
 import { ImageResponse } from 'next/og';
 
+import { OPEN_GRAPH_IMAGE_SIZE } from '@/lib/open-graph';
 import { getPostBySlug } from '@/lib/repositories/posts';
 
 export const alt = 'blog post — mkelley33.com';
 export const contentType = 'image/png';
-export const size = { height: 630, width: 1200 };
+export const size = OPEN_GRAPH_IMAGE_SIZE;
 
 /**
  * The picture a shared link to a post shows. Nothing draws it until it is

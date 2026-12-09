@@ -6,8 +6,10 @@ import { notFound } from 'next/navigation';
 
 import { PageView } from '@/components/blocks/page-view';
 import { feedAlternateTypes } from '@/lib/feed-alternates';
+import { siteOpenGraph } from '@/lib/open-graph';
 import { loadPage } from '@/lib/pages/load-page';
 import { HOME_SLUG } from '@/lib/pages/page-address';
+import { getSiteSettings } from '@/lib/repositories/site-settings';
 
 import type { Metadata } from 'next';
 
@@ -19,7 +21,7 @@ export const revalidate = 300;
  * a search result should say.
  */
 export const generateMetadata = async (): Promise<Metadata> => {
-  const page = await loadPage(HOME_SLUG);
+  const [page, { name }] = await Promise.all([loadPage(HOME_SLUG), getSiteSettings()]);
   return {
     alternates: {
       // The root route's internal pathname is '/index', so the layout's
@@ -27,6 +29,9 @@ export const generateMetadata = async (): Promise<Metadata> => {
       canonical: '/',
       types: feedAlternateTypes,
     },
+    // The same pin for the address a shared link gives. This replaces the
+    // layout's object wholesale, so it is built by the same function.
+    openGraph: siteOpenGraph({ siteName: name, url: '/' }),
     ...(page?.meta?.description ? { description: page.meta.description } : {}),
     ...(page?.meta?.title ? { title: page.meta.title } : {}),
   };

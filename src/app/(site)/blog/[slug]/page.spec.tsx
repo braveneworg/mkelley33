@@ -4,7 +4,7 @@
 
 import { render, screen } from '@testing-library/react';
 
-import PostPage from '@/app/(site)/blog/[slug]/page';
+import PostPage, { generateMetadata } from '@/app/(site)/blog/[slug]/page';
 import { getPostBySlug, listPublishedPosts } from '@/lib/repositories/posts';
 import type { Post } from '@/payload-types';
 import { makePost } from '@/test/make-post';
@@ -36,6 +36,39 @@ const show = async (overrides: Partial<Post>): Promise<Record<string, string>> =
   const { container } = render(await PostPage(at('hello')));
   return JSON.parse(container.querySelector('script')?.textContent ?? '{}');
 };
+
+describe('post metadata', () => {
+  const publish = (overrides: Partial<Post>): void => {
+    vi.mocked(getPostBySlug).mockResolvedValue(makePost({ slug: 'hello', ...overrides }));
+  };
+
+  it("takes the browser title from the post's own", async () => {
+    publish({ title: 'A title' });
+
+    expect((await generateMetadata(at('hello'))).title).toBe('A title');
+  });
+
+  it('tells a shared link that the post is an article, at its own address', async () => {
+    publish({});
+
+    expect((await generateMetadata(at('hello'))).openGraph).toMatchObject({
+      type: 'article',
+      url: '/blog/hello',
+    });
+  });
+
+  it('names the site after its owner in a shared link, from Site settings', async () => {
+    publish({});
+
+    expect((await generateMetadata(at('hello'))).openGraph?.siteName).toBe('The Owner');
+  });
+
+  it('says nothing of an article where no post is published', async () => {
+    vi.mocked(getPostBySlug).mockResolvedValue(null);
+
+    expect(await generateMetadata(at('nothing-here'))).toEqual({ title: 'command not found' });
+  });
+});
 
 describe('the post route', () => {
   it('shows the day the post was published', async () => {

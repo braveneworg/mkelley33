@@ -7,11 +7,23 @@ import { join } from 'node:path';
 
 import { ImageResponse } from 'next/og';
 
+import { OPEN_GRAPH_IMAGE_SIZE } from '@/lib/open-graph';
 import { getSiteSettings } from '@/lib/repositories/site-settings';
 
 export const alt = 'mkelley33 — full-stack AI forward deployed engineer';
 export const contentType = 'image/png';
-export const size = { height: 630, width: 1200 };
+export const size = OPEN_GRAPH_IMAGE_SIZE;
+
+/**
+ * The picture a shared link to any page but a post shows. It sits beside
+ * the site's layout, not above it, for two reasons: its address is then
+ * resolved against the layout's `metadataBase` instead of whatever the host
+ * says the site is called, and a page here that declares Open Graph data of
+ * its own — the home page — still gets it.
+ *
+ * Satori draws it, and Satori refuses a `div` with more than one child that
+ * is not a flex box: keep each line of text one string.
+ */
 
 export default async function Image() {
   const mono = await readFile(join(process.cwd(), 'src/assets/fonts/JetBrainsMono-Bold.ttf'));

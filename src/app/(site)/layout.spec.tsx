@@ -47,6 +47,19 @@ describe('site layout metadata', () => {
 
     expect(metadata.description).toBe('a site description');
   });
+
+  it('names the site after its owner in a shared link, from Site settings', async () => {
+    const metadata = await generateMetadata();
+
+    expect(metadata.openGraph).toMatchObject({ siteName: 'Owner Name', type: 'website' });
+  });
+
+  it('gives every page its own address in a shared link', async () => {
+    // Resolved against the request pathname, as the canonical is.
+    const metadata = await generateMetadata();
+
+    expect(metadata.openGraph?.url).toBe('./');
+  });
 });
 
 describe('site layout viewport', () => {
