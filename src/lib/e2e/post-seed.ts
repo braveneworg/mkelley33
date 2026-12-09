@@ -13,6 +13,10 @@ import type { Payload } from 'payload';
  */
 export const E2E_POST_SLUG = 'e2e-post';
 
+/** The post's title and the day its author gave it, as a shared link states them. */
+export const E2E_POST_TITLE = 'E2E Post';
+export const E2E_POST_PUBLISHED_AT = '2026-01-01T00:00:00.000Z';
+
 export interface SeedE2ePostResult {
   created: boolean;
 }
@@ -177,10 +181,10 @@ export const seedE2ePost = async (payload: Payload): Promise<SeedE2ePostResult> 
     data: {
       body: E2E_POST_BODY,
       excerpt: E2E_POST_EXCERPT,
-      publishedAt: '2026-01-01T00:00:00.000Z',
+      publishedAt: E2E_POST_PUBLISHED_AT,
       slug: E2E_POST_SLUG,
       status: 'published',
-      title: 'E2E Post',
+      title: E2E_POST_TITLE,
     },
     overrideAccess: true,
   });

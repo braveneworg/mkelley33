@@ -59,7 +59,9 @@ binding. Everything below it applies only once the thing it names exists.
   (`pnpm capture`):
   `capture-seed.ts` reads what a database publishes, `capture-pages.ts`
   maps a stored Page back, `capture-files.ts` names the files,
-  `read-upload.ts` fetches an upload's bytes, and `write-seed.ts` with
+  `read-upload.ts` fetches an upload's bytes (for
+  `repositories/media.ts` as well, which reads the portrait on the site's
+  picture for a shared link), and `write-seed.ts` with
   `seed-json.ts` rewrites the directory. `in-order.ts` maps a list one item
   at a time, for both directions. `stored-fields.ts` is the one place
   that reads a stored record directly, to tell a field a record has never
@@ -72,7 +74,9 @@ binding. Everything below it applies only once the thing it names exists.
   `href`, or nothing when its Page is unpublished or deleted), `load-page.ts` (the Page
   a route renders — published for a visitor, the newest draft for the
   owner's preview), `preview.ts` (whether a request is previewing, and
-  which paths a preview may redirect to), and `text-words.ts` (the words of
+  which paths a preview may redirect to), `portrait.ts` (the owner's
+  portrait as a Page shows it: the picture of its first round-portrait
+  Block), and `text-words.ts` (the words of
   a rich text, which is how to ask whether one the owner emptied says
   anything).
 - `media-backup/` — the files half of a Backup (`pnpm media:backup` /
@@ -92,8 +96,13 @@ binding. Everything below it applies only once the thing it names exists.
   the slots and the routes all read it) and `serve-resume.ts` (what both of
   its routes answer with),
   `https-url.ts` (the one rule for a link the owner types),
-  `json-ld.ts`, `rss.ts`, `post-description.ts` (a post's excerpt as the
-  words alone, for the places that take no formatting),
+  `json-ld.ts`, `rss.ts`, `open-graph.ts` (what a shared link says of a
+  page or of a post, and the measurements of its picture — see "A shared
+  link" in [`src/app/AGENTS.md`](../app/AGENTS.md)),
+  `open-graph-portrait.ts` (an upload cut to the square PNG that picture
+  takes; apart from `open-graph.ts` so that a page does not load sharp),
+  `post-description.ts` (a post's
+  excerpt as the words alone, for the places that take no formatting),
   `newsletter-tokens.ts`, the four modules behind a code block in a
   post — `code-languages.ts` (the languages on offer and their names),
   `code-indentation.ts` (the tabs a block's lines start with, as spaces),

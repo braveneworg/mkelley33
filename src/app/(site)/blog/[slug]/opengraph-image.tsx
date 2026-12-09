@@ -7,11 +7,22 @@ import { join } from 'node:path';
 
 import { ImageResponse } from 'next/og';
 
+import { OPEN_GRAPH_BACKGROUND, OPEN_GRAPH_IMAGE_SIZE, OPEN_GRAPH_PADDING } from '@/lib/open-graph';
 import { getPostBySlug } from '@/lib/repositories/posts';
 
 export const alt = 'blog post — mkelley33.com';
 export const contentType = 'image/png';
-export const size = { height: 630, width: 1200 };
+export const size = OPEN_GRAPH_IMAGE_SIZE;
+
+/**
+ * The picture a shared link to a post shows. Nothing draws it until it is
+ * first asked for, so a build cannot find a fault in it: the spec beside
+ * this file draws it for real, and `e2e/open-graph.spec.ts` fetches it.
+ *
+ * Satori refuses a `div` with more than one child that is not a flex box,
+ * and text broken by a `{value}` is several children. Keep each line of
+ * text one string.
+ */
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -23,18 +34,18 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   return new ImageResponse(
     <div
       style={{
-        backgroundColor: '#0b0f14',
+        backgroundColor: OPEN_GRAPH_BACKGROUND,
         color: '#d7e2e9',
         display: 'flex',
         flexDirection: 'column',
         fontFamily: 'JetBrains Mono',
         height: '100%',
         justifyContent: 'center',
-        padding: 80,
+        padding: OPEN_GRAPH_PADDING,
         width: '100%',
       }}
     >
-      <div style={{ color: '#46e08a', fontSize: 32 }}>$ cat ./blog/{slug}.mdx</div>
+      <div style={{ color: '#46e08a', fontSize: 32 }}>{`$ cat ./blog/${slug}.mdx`}</div>
       <div
         style={{
           fontSize: title.length > 40 ? 56 : 68,

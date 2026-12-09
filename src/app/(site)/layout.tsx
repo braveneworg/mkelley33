@@ -22,6 +22,7 @@ import { ThemeProvider } from '@/components/site/theme-provider';
 import { VercelAnalyticsTag } from '@/components/site/vercel-analytics-tag';
 import { feedAlternateTypes } from '@/lib/feed-alternates';
 import { serializeJsonLd } from '@/lib/json-ld';
+import { siteOpenGraph } from '@/lib/open-graph';
 import { isPreviewing } from '@/lib/pages/preview';
 import { listPublishedPages } from '@/lib/repositories/pages';
 import { getSiteSettings } from '@/lib/repositories/site-settings';
@@ -43,7 +44,7 @@ const jetbrainsMono = JetBrains_Mono({
  * Site settings, which live in the database (docs/adr/0001).
  */
 export const generateMetadata = async (): Promise<Metadata> => {
-  const { description, title } = await getSiteSettings();
+  const { description, name, title } = await getSiteSettings();
   return {
     alternates: {
       // './' resolves against the request pathname, so every page gets a
@@ -55,6 +56,12 @@ export const generateMetadata = async (): Promise<Metadata> => {
     },
     description,
     metadataBase: new URL(siteConfig.url),
+    // What a shared link says of a page. Its title and description are the
+    // page's own, which Next copies in, and its picture is the
+    // `opengraph-image.tsx` beside this file. './' is each page's own
+    // address, as for the canonical above, and wrong for the root in the
+    // same way: the home page declares its own.
+    openGraph: siteOpenGraph({ siteName: name, url: './' }),
     title: {
       default: title,
       template: '%s · mkelley33',

@@ -8,9 +8,11 @@
  * when there is one (Vercel Blob on the live site), and otherwise the
  * collection's directory on this machine's disk.
  *
- * Capture is the only caller. A file it cannot read is a failure, never a
- * gap: a Seed written without a picture the site shows would upload nothing
- * in its place.
+ * Capture calls it, and so does `readMediaFile` in
+ * `@/lib/repositories/media`, for the portrait on the site's picture for a
+ * shared link. A file it cannot read is a failure, never a gap: a Seed
+ * written without a picture the site shows would upload nothing in its
+ * place.
  */
 
 import { readFile } from 'node:fs/promises';

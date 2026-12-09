@@ -9,6 +9,7 @@ import { CommentsSection } from '@/components/blog/comments-section';
 import { PostBody } from '@/components/blog/post-body';
 import { PostDates } from '@/components/blog/post-dates';
 import { serializeJsonLd } from '@/lib/json-ld';
+import { postOpenGraph } from '@/lib/open-graph';
 import { postDescription } from '@/lib/post-description';
 import { listApprovedCommentsForPost } from '@/lib/repositories/comments';
 import { getPostBySlug, listPublishedPosts } from '@/lib/repositories/posts';
@@ -38,7 +39,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!post) {
     return { title: 'command not found' };
   }
-  return { description: postDescription(post), title: post.title };
+  const { name } = await getSiteSettings();
+  return {
+    description: postDescription(post),
+    // The description above is copied in by Next, and the picture is the
+    // `opengraph-image.tsx` beside this file.
+    openGraph: postOpenGraph({ post, siteName: name }),
+    title: post.title,
+  };
 }
 
 export default async function PostPage({ params }: PageProps) {
