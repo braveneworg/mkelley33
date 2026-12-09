@@ -5,8 +5,15 @@
 import { expect, type Page, test } from '@playwright/test';
 
 import { E2E_OWNER } from '@/lib/e2e/harness-config';
+import { E2E_POST_CODE } from '@/lib/e2e/post-seed';
 
 const SIGN_IN_REFUSED = /security check failed/i;
+
+/** The harness's code block as the admin is handed it: its tab as spaces. */
+const E2E_POST_CODE_AS_SPACES = E2E_POST_CODE.replace('\t', '    ');
+
+/** The line of that block the editor's own indenting is tried under. */
+const AFTER = "    const nobody = 'hello';";
 
 // The Payload admin is where `next`, `payload` and the generated import map
 // meet, and nothing else in the suite loads it. Both production admin
@@ -63,6 +70,32 @@ test("opens a post's excerpt in its editor", async ({ page }) => {
     .locator('[contenteditable="true"]');
   await expect(excerpt).toHaveText('A deterministic post for the E2E suite.');
   await expect(excerpt.locator('strong')).toHaveText('deterministic');
+});
+
+// A code block's editor is Payload's, with this repo's settings for how it
+// indents (`CodeBlock`). Only the editor itself shows that the settings
+// reached it: under Payload's own, a line begun under one four spaces in
+// starts with a tab, which the site draws half as wide as the editor does.
+test('begins a new line of code with spaces, level with the line above', async ({ page }) => {
+  await signIn(page);
+  await page.goto('/admin/collections/posts');
+  await page.getByRole('link', { name: 'E2E Post' }).click();
+
+  // The line four spaces in. The block's own tab was read as spaces on the
+  // way here, so the editor holds none to begin with.
+  const line = page.locator('.monaco-editor .view-line', { hasText: 'const nobody' });
+  await line.click({ timeout: 30_000 });
+  await page.keyboard.press('End');
+  await page.keyboard.press('Enter');
+  await page.keyboard.type('nobody;');
+
+  const typed = await page.evaluate(() => {
+    const { monaco } = globalThis as unknown as {
+      monaco: { editor: { getModels: () => { getValue: () => string }[] } };
+    };
+    return monaco.editor.getModels().map((model) => model.getValue());
+  });
+  expect(typed).toEqual([E2E_POST_CODE_AS_SPACES.replace(AFTER, `${AFTER}\n    nobody;`)]);
 });
 
 // The right email and the right password, sent the way a script would send
