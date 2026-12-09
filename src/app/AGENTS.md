@@ -107,6 +107,17 @@ binding. Everything below it applies only once the thing it names exists.
   ahead of the language. It is usually the file the code is from. A block
   without one shows its language alone. It may break anywhere: a path has no
   place to break.
+- Code is indented with spaces, two to an indent. The editor is set to
+  write them (`admin.editorOptions` on the block's `code` field), because
+  Payload's own setting writes tabs and draws each four columns wide, where
+  a browser draws a tab as wide as the stylesheet says. Posts written
+  before 2026-12-09 still store those tabs: the field's read hook hands the
+  code over with spaces instead (`indentWithSpaces` in
+  `src/lib/code-indentation.ts`), to the site and to the editor alike, and
+  nothing migrates them. A diff is left as it is stored: its first column
+  is its mark, not an indent. `e2e/admin.spec.ts` types into the real
+  editor and `e2e/code-blocks.spec.ts` measures where each line starts —
+  see `docs/lessons/payload/a-code-field-writes-tabs-unless-told-otherwise.md`.
 - The colours are the site's, not a stock theme's. `src/lib/code-theme.ts`
   maps the grammar's scopes onto a few roles, and each role is a custom
   property, `--code-<role>`, set for both themes in `globals.css`. Change a

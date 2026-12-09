@@ -4,7 +4,7 @@
 
 import { expect, test } from '@playwright/test';
 
-import { E2E_POST_CODE, E2E_POST_CODE_NAME } from '@/lib/e2e/post-seed';
+import { E2E_POST_CODE, E2E_POST_CODE_INDENTS, E2E_POST_CODE_NAME } from '@/lib/e2e/post-seed';
 
 import { seedDecidedConsent } from './consent-helpers';
 
@@ -36,6 +36,37 @@ test('a code block names its language and numbers its lines', async ({ page }) =
       lines.map((line) => getComputedStyle(line, '::before').content.split('"')[1])
     );
   expect(numbers).toEqual(Array.from({ length: LINE_COUNT }, (_, index) => String(index + 1)));
+});
+
+// Where a line starts is the browser's doing: a tab is as wide as the
+// stylesheet says, so only laid-out text shows whether two lines stand level.
+test('every line of a code block starts two columns in for each indent', async ({ page }) => {
+  await page.goto('/blog/e2e-post');
+
+  const block = page.getByRole('figure', { name: 'TypeScript' });
+  await expect(block).toBeVisible();
+
+  // How far in the first character of each line is drawn, counted in
+  // characters: the face is monospaced, so its own width is one column.
+  const indents = await block.locator('.line-code').evaluateAll((lines) =>
+    lines.map((line) => {
+      const token = [...line.querySelectorAll('span')].find(
+        (span) => (span.textContent ?? '').trim() !== ''
+      );
+      const words = token?.firstChild;
+      if (!words) {
+        return -1;
+      }
+      const text = words.textContent ?? '';
+      const start = text.length - text.trimStart().length;
+      const first = document.createRange();
+      first.setStart(words, start);
+      first.setEnd(words, start + 1);
+      const { left, width } = first.getBoundingClientRect();
+      return Math.round((left - line.getBoundingClientRect().left) / width);
+    })
+  );
+  expect(indents).toEqual(E2E_POST_CODE_INDENTS);
 });
 
 test('a code block shows the name it was given in the editor', async ({ page }) => {

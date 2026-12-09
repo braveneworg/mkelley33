@@ -103,8 +103,9 @@ binding. Everything below it applies only once the thing it names exists.
   takes; apart from `open-graph.ts` so that a page does not load sharp),
   `post-description.ts` (a post's
   excerpt as the words alone, for the places that take no formatting),
-  `newsletter-tokens.ts`, the three modules behind a code block in a
+  `newsletter-tokens.ts`, the four modules behind a code block in a
   post — `code-languages.ts` (the languages on offer and their names),
+  `code-indentation.ts` (the tabs a block's lines start with, as spaces),
   `code-theme.ts` (which part of a program takes which colour) and
   `highlight.ts` (code in, numbered and coloured markup out) —
   `services-content.ts` (the `ServiceContent` type), and

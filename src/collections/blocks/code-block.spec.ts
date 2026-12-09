@@ -17,6 +17,18 @@ describe('CodeBlock field config', () => {
     );
     expect(options).toContainEqual({ label: 'TypeScript', value: 'ts' });
   });
+
+  /**
+   * Payload's own setting writes tabs and draws each four columns wide; the
+   * site draws one two wide. A block looked right in the editor and wrong on
+   * the post.
+   */
+  it('has the editor indent with two spaces, which is how the site sets code', () => {
+    const code = CodeBlock.fields.find((f) => 'name' in f && f.name === 'code');
+    const options = code?.type === 'code' ? code.admin?.editorOptions : undefined;
+
+    expect(options).toEqual({ insertSpaces: true, tabSize: 2 });
+  });
 });
 
 describe('CodeBlock jsx.export', () => {
