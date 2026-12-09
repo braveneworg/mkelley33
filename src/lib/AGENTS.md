@@ -92,8 +92,10 @@ binding. Everything below it applies only once the thing it names exists.
   the slots and the routes all read it) and `serve-resume.ts` (what both of
   its routes answer with),
   `https-url.ts` (the one rule for a link the owner types),
-  `json-ld.ts`, `rss.ts`, `post-description.ts` (a post's excerpt as the
-  words alone, for the places that take no formatting),
+  `json-ld.ts`, `rss.ts`, `open-graph.ts` (what a shared link says of a
+  page or of a post, and the size of its picture — see "A shared link" in
+  [`src/app/AGENTS.md`](../app/AGENTS.md)), `post-description.ts` (a post's
+  excerpt as the words alone, for the places that take no formatting),
   `newsletter-tokens.ts`, the three modules behind a code block in a
   post — `code-languages.ts` (the languages on offer and their names),
   `code-theme.ts` (which part of a program takes which colour) and

@@ -121,6 +121,30 @@ binding. Everything below it applies only once the thing it names exists.
   copied. Nothing here can be judged by a component spec — look at it in a
   browser, and keep `e2e/code-blocks.spec.ts` true.
 
+## A shared link
+
+- What a link to the site shows when it is shared — Open Graph — is two
+  things. The words are metadata: the site layout declares
+  `siteOpenGraph(...)` for every page, and a page with more to say declares
+  its own — the home page for its address, a post through `postOpenGraph`.
+  A page-level `openGraph` replaces the layout's wholesale, so never write
+  one by hand: build it in `src/lib/open-graph.ts`, which is what keeps the
+  site's name on all of them. A title and a description are not repeated
+  there; Next copies the page's own in.
+- The picture is an `opengraph-image.tsx`: one beside the site layout for
+  every page, one beside the post route for a post. Next adds it to the
+  metadata by itself. The site's sits under `(site)/`, not above it, so
+  that its address comes from the layout's `metadataBase` and the home
+  page's own `openGraph` keeps it.
+- A picture is drawn when it is first asked for, never by a build, and
+  Satori refuses a `div` with more than one child unless it is a flex box
+  — `text {value} text` is three children. Every post's picture was an
+  error page for that reason from the day it was written until 2026-12-09.
+  Each picture has a spec beside it that draws it for real, and
+  `e2e/open-graph.spec.ts` reads the tags of a built page and fetches the
+  picture they name. After changing either, look at the picture. See
+  `docs/lessons/react-nextjs/a-picture-drawn-on-request-is-not-checked-by-a-build.md`.
+
 ## The admin
 
 - The admin is Payload's, with one screen of this repo's:
@@ -156,7 +180,7 @@ binding. Everything below it applies only once the thing it names exists.
   keep it that way). Design tokens are CSS-first in
   `src/app/(site)/globals.css` under `@theme`.
 - Inline styles are reserved for the two places Tailwind cannot reach: the
-  `ImageResponse`/Satori OG images (`src/app/opengraph-image.tsx`,
+  `ImageResponse`/Satori OG images (`src/app/(site)/opengraph-image.tsx`,
   `src/app/(site)/blog/[slug]/opengraph-image.tsx`) and motion-value styles in
   `src/components/motion/magnetic.tsx`. Nowhere else.
 - Class names are composed with template literals — see
